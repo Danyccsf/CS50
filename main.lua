@@ -237,31 +237,25 @@ function love.update(dt)
         player1.dy = 0
     end
 
--- player 2 (AI-controlled paddle)
-
-    -- This player2 at the right of the screen, is implemented as an AI-controlled paddle.
-    -- This paddle will try to deflect the ball at all times.
-    -- Once the ball enters to the zone of paddle2, this paddled will move to the ball's position.
-	-- The velocity of paddle2 is set to be a ramdom value between 10 and PADDLE_SPEED.
-	-- If the ball is out of the zone of the paddle 2, 
-	-- this paddle2 will change its movement in the opossite direction.
+    -- player 2 (AI-controlled paddle)
+    --[[ This player2 at the right of the screen, is implemented to be an AI-controlled paddle.
+    THis paddle2 will try to deflect the ball at all times.
+    The logic to get this goal starts when the state of game is in 'play'.
+    Next, if the vertical position of the ball is greater than the vertical position of the paddle2, 
+    then the paddle2 will move down to the ball's vertical position.
+    Otherwise, the	paddle2 will move up to the ball's vertical position.
+	The velocity of paddle2 is set to be a ramdom value between 10 and the PADDLE_SPEED.
+	Finally, if the game is in a state diferent than 'play', the paddle2 would not move.
+	]]
 	if gameState == 'play' then
-		if servingPlayer == 1 then
-
-			if ball.x > 0 and ball.y > player2.y then
-				
-				player2.dy = math.random(10, PADDLE_SPEED)
-			else
-				-- If the battle 
+			-- Initially, y-position of player2 is greater than y-position of the ball
+			if player2.y > ball.y then
+				-- so the movement of paddle2 will be up
 				player2.dy = -math.random(10, PADDLE_SPEED)
-			end
-		else
-			if ball.x > 0 and ball.y > player2.y then
-				player2.dy = math.random(10, PADDLE_SPEED)
 			else
-				player2.dy = -math.random(10, PADDLE_SPEED)
+				-- otherwise the movement of paddle2 will be down
+				player2.dy = math.random(10, PADDLE_SPEED)
 			end
-		end
 	else
 		player2.dy = 0
 	end		
@@ -382,5 +376,5 @@ function displayFPS()
     love.graphics.setFont(smallFont)
     love.graphics.setColor(0, 255, 0, 255)
     love.graphics.print('FPS: ' .. tostring(love.timer.getFPS()), 10, 10)
-    --love.graphics.setColor(255, 255, 255, 255)
+    --love.graphics.setColor(255, 255, 255, 0)
 end
