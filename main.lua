@@ -238,12 +238,11 @@ function love.update(dt)
     end
 
     -- player 2 (AI-controlled paddle)
-    --[[ This player2 at the right of the screen, is implemented to be an AI-controlled paddle.
-    THis paddle2 will try to deflect the ball at all times.
-    The logic to get this goal starts when the state of game is in 'play'.
-    Next, if the vertical position of the ball is greater than the vertical position of the paddle2, 
-    then the paddle2 will move down to the ball's vertical position.
-    Otherwise, the	paddle2 will move up to the ball's vertical position.
+    --[[ This player2, is implemented to be an AI-controlled paddle.
+    This paddle2 will try to deflect the ball at all times.
+    The get this, the paddles2's movement starts when the state of game is in 'play'.
+    If the vertical position of the paddle2 is greater than the one of the ball, 
+    then the paddle2 will move up, otherwise, the paddle2 will move up.
 	The velocity of paddle2 is set to be a ramdom value between 10 and the PADDLE_SPEED.
 	Finally, if the game is in a state diferent than 'play', the paddle2 would not move.
 	]]
