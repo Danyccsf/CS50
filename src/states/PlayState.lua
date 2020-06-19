@@ -41,6 +41,8 @@ function PlayState:init()
 
     self.score = 0
     self.timer = 60
+    
+    self.inputType = 'mouse'          -- * This variable is for Using keyboard or mouse
 
      -- set our Timer class to turn cursor highlight on and off
     Timer.every(0.5, function()
@@ -117,6 +119,8 @@ function PlayState:update(dt)
 
         local x, y = push:toGame(love.mouse.getX(), love.mouse.getY())              -- * This code implement the mouse functionality
         if self.mouseX ~= x or self.mouseY ~= y then
+            gSounds['select']:play()
+            self.inputType = 'mouse'
             if  x >= self.board.x and
                 y >= self.board.y and
                 x <= self.board.x + 256 and
@@ -131,15 +135,19 @@ function PlayState:update(dt)
 
         -- move cursor around based on bounds of grid, playing sounds
         if love.keyboard.wasPressed('up') then
+            self.inputType = 'key'
             self.boardHighlightY = math.max(0, self.boardHighlightY - 1)
             gSounds['select']:play()
         elseif love.keyboard.wasPressed('down') then
+            self.inputType = 'key'
             self.boardHighlightY = math.min(7, self.boardHighlightY + 1)
             gSounds['select']:play()
         elseif love.keyboard.wasPressed('left') then
+            self.inputType = 'key'
             self.boardHighlightX = math.max(0, self.boardHighlightX - 1)
             gSounds['select']:play()
         elseif love.keyboard.wasPressed('right') then
+            self.inputType = 'key'
             self.boardHighlightX = math.min(7, self.boardHighlightX + 1)
             gSounds['select']:play()
         end
