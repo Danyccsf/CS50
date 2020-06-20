@@ -42,7 +42,7 @@ function PlayState:init()
     self.score = 0
     self.timer = 60
     
-    self.inputType = 'mouse'          -- * This variable is for Using keyboard or mouse
+    self.inputType = 'mouse'          -- * This variable is for changing the use between keyboard or mouse.
 
      -- set our Timer class to turn cursor highlight on and off
     Timer.every(0.5, function()
@@ -116,17 +116,17 @@ function PlayState:update(dt)
     end
 
     if self.canInput then
-
+                                                                                    -- * This implement the mouse functionality
         local x, y = push:toGame(love.mouse.getX(), love.mouse.getY())              -- * This code implement the mouse functionality
-        if self.mouseX ~= x or self.mouseY ~= y then
-            gSounds['select']:play()
+        if self.mouseX ~= x or self.mouseY ~= y then                                -- * Get the mouse position
+            gSounds['select']:play()                                                -- * Play a sound when mouse is moving over tiles
             self.inputType = 'mouse'
             if  x >= self.board.x and
                 y >= self.board.y and
                 x <= self.board.x + 256 and
                 y <= self.board.y + 256 then
-                    self.boardHighlightX = math.floor((x - self.board.x) / 32)
-                    self.boardHighlightY = math.floor((y - self.board.y) / 32)
+                    self.boardHighlightX = math.floor((x - self.board.x) / 32)      -- * Get a mouse tile base on its updated coordinates
+                    self.boardHighlightY = math.floor((y - self.board.y) / 32)      -- * and highlight it (tiles are 32 x 32)
             end
         end
 
