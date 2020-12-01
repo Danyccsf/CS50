@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{d25c0e92-82dd-1271-724d-afa0de102a5f}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-firstpass", "Assembly-CSharp-firstpass.csproj", "{4136faf1-e675-8d65-bde1-6942fe4b1cc3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BigRookGames", "BigRookGames.csproj", "{3e4964ec-2650-e178-73d5-10bb8e2329b6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor-firstpass", "Assembly-CSharp-Editor-firstpass.csproj", "{60f092b0-3a46-0766-ee74-3a84b00fea99}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{86dccd48-2c3b-f181-510b-3486923ef2a0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{d25c0e92-82dd-1271-724d-afa0de102a5f}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{d25c0e92-82dd-1271-724d-afa0de102a5f}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4136faf1-e675-8d65-bde1-6942fe4b1cc3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4136faf1-e675-8d65-bde1-6942fe4b1cc3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3e4964ec-2650-e178-73d5-10bb8e2329b6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3e4964ec-2650-e178-73d5-10bb8e2329b6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{60f092b0-3a46-0766-ee74-3a84b00fea99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{60f092b0-3a46-0766-ee74-3a84b00fea99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86dccd48-2c3b-f181-510b-3486923ef2a0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86dccd48-2c3b-f181-510b-3486923ef2a0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
