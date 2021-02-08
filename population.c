@@ -25,7 +25,7 @@ int main(void)
     // Calculate number of years until we reach threshold
     while (a < b)
     {
-        a = a + (a/3) - (a/4);
+        a = a + (a / 3) - (a / 4);
         n++;
     }
 
