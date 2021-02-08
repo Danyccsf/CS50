@@ -30,5 +30,5 @@ int main(void)
     }
 
     // Print number of years
-    printf("The number of years is: %i\n", n);
+    printf("Years: %i\n", n);
 }
