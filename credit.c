@@ -12,7 +12,7 @@ int main(void)
     {
         Number = get_long("Number: ");
 
-        if (Number <=0)
+        if (Number <= 0)
         {
             printf("INVALID\n");
         }
@@ -52,13 +52,15 @@ int main(void)
             }
             else
             {
-                Sum = Sum + Digit * 2;
+                Sum = Sum + (Digit * 2);
             }
         }
+        // For the odd positions of the number
         else
         {
-             Sum = Sum + Digit;
+            Sum = Sum + Digit;
         }
+
         NumberB = NumberB / 10;
     }
 
@@ -76,7 +78,7 @@ int main(void)
     {
         printf("MASTERCARD\n");
     }
-    else if ((Count == 16 || Count == 13) && ((NumberA /=10) == 4) && Check)
+    else if ((Count == 16 || Count == 13) && ((NumberA /= 10) == 4) && Check)
     {
         printf("VISA\n");
     }
