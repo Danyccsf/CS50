@@ -1,0 +1,12 @@
+{% extends "encyclopedia/layout.html" %}    <!-- Entry page -->
+
+{% block title %}
+    {{ entryTitle }}
+{% endblock %}
+
+{% block body %}
+   <!-- Edit page --> 
+    <a class="btn btn-outline-secondary" href="/wiki/{{ entryTitle }}/edit" role="button">Edit</a>
+    {{ entry|safe }}    <!-- Indicate to Django that is a safe content because we put html content in a varaiable -->
+
+{% endblock %}
