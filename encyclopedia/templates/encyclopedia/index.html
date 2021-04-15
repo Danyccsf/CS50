@@ -6,14 +6,16 @@
 
 {% block body %}
 
-    {% if search %}                                                  <!-- Search page -->
-        <h2>Searching for {{ value }}</h2>
-    {% else %}
-        <h1>All Pages</h1>        
+    {% if search %}                                                 
+        <h2>Searching for {{ query }}</h2>      <!-- Title for Search page --> 
+    {% else %}                                                       
+        <h1>All Pages</h1>                      <!-- Title for Index page -->        
     {% endif %}
+
     <ul>
         {% for entry in entries %}
-            <a href = "/wiki/{{ entry }}" ><li>{{ entry }}</li></a>  <!-- Index page: include a link for each entry -->
+             <!-- Index page: includes a link for each entry -->
+            <a href = "/wiki/{{ entry }}" ><li>{{ entry }}</li></a> 
         {% endfor %}
     </ul>
 

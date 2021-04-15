@@ -9,20 +9,24 @@
         <link href="{% static 'encyclopedia/styles.css' %}" rel="stylesheet">
     </head>
     <body>
-        <div class="row">                                           <!-- Search -->
+        <div class="row">
+            <!-- Bootstrap position at the top -->                                           
             <div class="sidebar sticky-top col-lg-2 col-md-3">
                 <h2>Wiki</h2>
-                <form action="{% url 'search' %}" method="GET">     <!-- Search: put the route of the page -->
+                <!-- Search: ppass form inputs to a form action in Django -->
+                <form action="{% url 'search' %}" method="GET">     
                     <input class="search" type="text" name="q" placeholder="Search Encyclopedia">
                 </form>
                 <div>
                     <a href="{% url 'index' %}">Home</a>
                 </div>
                 <div>
-                    <a href="{% url 'newEntry' %}">Create New Page</a>      <!-- New Page-->
+                    <!-- New Page link -->
+                    <a href="{% url 'newEntry' %}">Create New Page</a>          
                 </div>
                 <div>
-                    <a href="{% url 'random' %}" role="button">Random Page</a>  <!-- Random Page -->
+                    <!-- Random Page link -->
+                    <a href="{% url 'random' %}" role="button">Random Page</a>  
                 </div>
                 {% block nav %}
                 {% endblock %}
@@ -32,6 +36,5 @@
                 {% endblock %}
             </div>
         </div>
-
     </body>
 </html>
