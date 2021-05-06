@@ -18,19 +18,15 @@ int main(void)
     string Text1 = get_string("Text: ");
 
     int tot_letters = get_letters_num(Text1);
-    // printf("%i letter(s)\n", tot_letters);
 
     int tot_words = get_words_num(Text1);
-    // printf("%i word(s)\n", tot_words);
 
     int tot_sentences = get_sentences_num(Text1);
-    //printf("%i sentences(s)\n", tot_sentences);
 
-    float L = (float) (tot_letters / tot_words) * 100;
+    float L = (tot_letters / (float) tot_words) * 100;
+    float S = (tot_sentences / (float) tot_words) * 100;
 
-    float S = (float) (tot_sentences / tot_words) * 100;
-
-    float index = 0.0588 * L - 0.296 * S - 15.8;
+    int index = round ((0.0588 * L) - (0.296 * S) - 15.8);
 
     if (index >= 16)
     {
@@ -42,7 +38,7 @@ int main(void)
     }
     else
     {
-        printf("Grade %i\n", (int) round(index));
+        printf("Grade %i\n", index);
     }
 }
 
@@ -72,7 +68,7 @@ int get_words_num(string Text)
     for (int i = 0; i < strlen(Text); i++)
     {
         // check for spaces to count them
-        if (Text[i] == 32)
+        if (Text[i] == ' ')
         {
             spaces++;
         }
@@ -104,7 +100,7 @@ int get_sentences_num(string Text)
     for (int i = 0; i < strlen(Text); i++)
     {
         // check for . ! and ? to count them
-        if ((Text[i] == 46) || (Text[i] == 33) || (Text[i] == 63))
+        if ((Text[i] == '.') || (Text[i] == '!') || (Text[i] == '?'))
         {
             spc_char++;
         }
