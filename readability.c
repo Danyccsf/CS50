@@ -26,7 +26,7 @@ int main(void)
     float L = (tot_letters / (float) tot_words) * 100;
     float S = (tot_sentences / (float) tot_words) * 100;
 
-    int index = round ((0.0588 * L) - (0.296 * S) - 15.8);
+    int index = round((0.0588 * L) - (0.296 * S) - 15.8);
 
     if (index >= 16)
     {
