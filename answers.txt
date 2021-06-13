@@ -1,0 +1,22 @@
+sort1 uses: Bubble Sort
+
+How do you know?: It was faster than Selection Sort on sorted cases.
+
+sort2 uses: Merge Sort
+
+How do you know?: It was the fastest algorithm on reversed cases.
+
+sort3 uses: Selection Sort
+
+How do you know?: It performed similar time in both reversed and sorted cases.
+
+Reversed case for 10000:
+sort1: 0m0.366s
+sort2: 0m0.022s
+sort3: 0m0.269s
+
+Sorted case for 10000:
+sort1: 0m0.019s
+sort2: 0m0.300s
+
+
