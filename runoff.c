@@ -217,7 +217,7 @@ bool is_tie(int min)
 
     for (int i = 0; i < candidate_count; i++)
     {
-        // If the candidate is in the election
+        // If the candidate is in the election...
         if (candidates[i].eliminated == false)
         {
             // Update its non eliminated vote and the number of non eliminated votes
@@ -228,7 +228,8 @@ bool is_tie(int min)
 
     for (int i = 0; i < candidate_count; i++)
     {
-        // If the candidate is in the election and its votes is iqual to the last non eliminated vote
+        // If the candidate is in the election
+        // and its votes is equal to the last non eliminated vote...
         if ((candidates[i].eliminated == false) && (candidates[i].votes == ne_vote))
         {
             // Update the number of ties
@@ -236,7 +237,7 @@ bool is_tie(int min)
         }
     }
 
-    // If every candidate remaining in the election has the same number of votes
+    // If every candidate remaining in the election has the same number of votes...
     if (ties_counter == ne_votes_counter)
     {
         return true;
@@ -250,7 +251,7 @@ void eliminate(int min)
     // TODO
     for (int i = 0; i < candidate_count; i++)
     {
-        // If the candidate(s) has the min number of votes
+        // If the candidate(s) has the min number of votes...
         if (candidates[i].votes == min)
         {
             // Eliminate that candidate
