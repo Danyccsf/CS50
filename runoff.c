@@ -134,7 +134,7 @@ bool vote(int voter, int rank, string name)
         // If name matchs the name of a candidate, update the preferences array
         if (strcmp(candidates[i].name, name) == 0)
         {
-            // The voter has that candidate as their rank preference
+            // So the voter has that candidate as their rank preference
             preferences[voter][rank] = i;
             return true;
         }
@@ -169,11 +169,10 @@ void tabulate(void)
 bool print_winner(void)
 {
     // TODO
-    int vote_majority = voter_count / 2;
     for (int i = 0; i < candidate_count; i++)
     {
         // If any candidate has more than half of the vote, their name should be printed
-        if (candidates[i].votes > vote_majority)
+        if (candidates[i].votes > voter_count / 2)
         {
             printf("%s\n", candidates[i].name);
             return true;
