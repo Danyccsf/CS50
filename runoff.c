@@ -129,29 +129,17 @@ int main(int argc, string argv[])
 bool vote(int voter, int rank, string name)
 {
     // TODO
-    int index = MAX_CANDIDATES + 1;     // Initial arbitrary index of a candidate
-
-    // loop through the candidates
     for (int i = 0; i < candidate_count; i++)
     {
-        // If name matchs the name of a candidate,
+        // If name matchs the name of a candidate, update the preferences array
         if (strcmp(candidates[i].name, name) == 0)
         {
-            // Update the index of the candidate
-            index = i;
-            break;
+            // The voter has that candidate as their rank preference
+            preferences[voter][rank] = i;
+            return true;
         }
     }
-
-    // If the index doesn't change, there is no matchs for a candidate's name
-    if (index == MAX_CANDIDATES + 1)
-    {
-        return false;
-    }
-
-    // The voter is going to have the i candidate as their rank preference
-    preferences[voter][rank] = index;
-    return true;
+    return false;
 }
 
 // Tabulate votes for non-eliminated candidates
@@ -181,10 +169,11 @@ void tabulate(void)
 bool print_winner(void)
 {
     // TODO
+    int vote_majority = voter_count / 2;
     for (int i = 0; i < candidate_count; i++)
     {
         // If any candidate has more than half of the vote, their name should be printed
-        if (candidates[i].votes > candidate_count / 2)
+        if (candidates[i].votes > vote_majority)
         {
             printf("%s\n", candidates[i].name);
             return true;
@@ -197,7 +186,7 @@ bool print_winner(void)
 int find_min(void)
 {
     // TODO
-    int min = MAX_VOTERS * MAX_CANDIDATES + 1;  // Initial arbitrary minimun number of votes of a candidate
+    int min = MAX_VOTERS * MAX_CANDIDATES + 1;  // Initial minimun number of votes of a candidate
 
     for (int i = 0; i < candidate_count; i++)
     {
@@ -207,9 +196,16 @@ int find_min(void)
             // Return the minimum vote total for a candidate who is in the election.
             min = candidates[i].votes;
         }
+    }
+
+    if (min == MAX_VOTERS * MAX_CANDIDATES + 1)
+    {
         return 0;
     }
-    return 4;
+    else
+    {
+        return min;
+    }
 }
 
 // Return true if the election is tied between all candidates, false otherwise
