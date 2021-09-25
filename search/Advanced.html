@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Google Advanced Search</title>
+        <link rel="stylesheet" href="styles.css">
+        <li> <a href="Index.html">Google Search</a> </li>
+        <li> <a href="Image.html">Image Search</a> </li> 
+    </head>
+    <body>
+        <div class="label">
+            <label>Advanced Search</label>
+        </div>        
+        <!-- Advanced Block Start -->
+        <div class="advanced-block">
+            <form action="https://www.google.com/search" method="get">
+                
+                <label>Find pages with...</label>
+                <div class="space"></div>
+                <label>To do this in the search box.</label>
+                
+                <div class="group">
+                    <label>All these words:</label>
+                    <input type="text" name="as_q">
+                    <div class="hint">
+                        Type the important words: <span class="space2">Tri-colour rat terrier</span>
+                    </div>
+                </div>
+                
+                <div class="group">
+                    <label>This exact word or phrase:</label>
+                    <input type="text" name="as_epq">
+                    <div class="hint">
+                        Put exact words in quotes: <span class="space2">"Rat terrier"</span>
+                    </div>
+                </div>
+                
+                <div class="group">
+                    <label>Any of these words: </label>
+                    <input type="text" name="as_oq">
+                    <div class="hint">
+                        Type OR between all the words you want: <span class="space2">miniature OR standard</span>
+                    </div>
+                </div>
+                
+                <div class="group">
+                    <label>None of these words:</label>
+                    <input type="text" name="as_eq">
+                    <div class="hint">
+                        Put a minus sign just before words that you don't want: <span class="space2">-rodent, -"Jack Russell"</span>
+                    </div>
+                </div>
+
+                <div class="group">
+                    <label></label>
+                    <div class="search-button">
+                        <input type="submit" class="blue-button" value="Advanced Search">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- Advanced Block End --> 
+    </body>
+</html>

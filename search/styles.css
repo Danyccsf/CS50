@@ -1,0 +1,121 @@
+li {
+    text-align: right;
+    padding: 10px;
+}
+
+.logo {
+    margin-top:80px;
+    margin-bottom:0px;
+}
+
+.logo1 {
+    margin-top:80px;
+    margin-bottom:0px;
+    margin-left: 534px;
+}
+
+.bar{
+    margin-top:20px;
+    margin-bottom:0px;
+    width:575px;
+    border-radius:30px;
+    border:1px solid #dcdcdc;
+}
+
+.searchbar{
+    height:35px;
+    border:none;
+    width:530px;
+    font-size:16px;
+    outline: none;
+}
+
+.buttons{
+    margin-top:20px;
+}
+.button {
+    padding: 5px 0;
+    margin: 0;    
+}
+
+.label{
+    margin: 0px 40px;
+    color: #d93025;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.label1{
+    margin: 0px -60px;
+    color: blue;
+    font-size: 16px;
+    display: inline;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.advanced-block {
+    margin: 50px 40px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.advanced-block .space {
+    display: inline-block;
+    width: 50%;
+}
+
+.advanced-block .group {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    padding: 10px 0;
+}
+
+.advanced-block .group label {
+    width: 16%;
+    font-size: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.input[type=text] {
+    margin: 0 0 5px;
+}
+
+.advanced-block .group input[type=text] {
+    width: 43%;
+    padding: 0px 0px 0px 7
+    px;
+    height: 25px;
+}
+
+.advanced-block .group .hint {
+    font-size: 12px;
+    width: 30%;
+    margin-left: 1%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.advanced-block .group .hint .space2 {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+input[type=submit] {
+    font-size: 14px;
+    width: 185px;
+    margin: 20px;
+}
+
+input.blue-button {
+    background-color: dodgerblue;
+    color: white;
+    font-size: smaller;
+    width: 150px;
+    border-radius: 2px;
+    border: 1px solid #156bbd;
+    float: right;
+    padding: 5px;
+    margin: 0;
+}
+
+.advanced-block .group .search-button {
+    width: 44%;
+}

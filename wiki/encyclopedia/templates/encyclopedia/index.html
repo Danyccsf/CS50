@@ -1,0 +1,22 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Encyclopedia
+{% endblock %}
+
+{% block body %}
+
+    {% if search %}                                                 
+        <h2>Searching for {{ query }}</h2>      <!-- Title for Search page --> 
+    {% else %}                                                       
+        <h1>All Pages</h1>                      <!-- Title for Index page -->        
+    {% endif %}
+
+    <ul>
+        {% for entry in entries %}
+             <!-- Index page: includes a link for each entry -->
+            <a href = "/wiki/{{ entry }}" ><li>{{ entry }}</li></a> 
+        {% endfor %}
+    </ul>
+
+{% endblock %}
