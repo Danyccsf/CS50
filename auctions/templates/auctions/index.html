@@ -1,0 +1,28 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    {% if request.user.is_authenticated %}
+    <h2>Active Listings</h2>
+        {% for auctionlisting in auctionlistings %}
+            {% if not auctionlisting.listinginactive %}
+                <div class="container border p-3 m-3">
+                    <div class="row">
+                        <div class="col">
+                            <img src="{{ auctionlisting.image.url }}" alt="image" style="width: 300px; height: auto">
+                        </div>
+                        <div class="col text-left">
+                            <h2 class="display-6">{{ auctionlisting.title }}</h2>
+                            <h4>Price: ${{ auctionlisting.currentprice }}</h4>
+                            <h6>Category: {{ auctionlisting.category.category }}</h6>
+                            <p><small>{{ auctionlisting.date }}</small></p>
+                            <a href="{% url 'auctionlisting' auctionlisting.id %}" type="submit" class="btn btn-primary">Listing</a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+    TODO            
+    {% endif %}
+    
+{% endblock %}

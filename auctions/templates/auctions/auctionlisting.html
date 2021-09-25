@@ -1,0 +1,76 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+    {% if auctionlisting.listinginactive %}
+        <div class="alert alert-info" role="alert">
+        This listing is closed
+        </div>
+    {% endif %}
+
+<h2>Listing: {{ auctionlisting.title }}</h2>
+
+<div class="container border p-3 m-3">
+    <div>
+        <h4></h4>
+        <form action="{% url 'auctionlisting' auctionlisting.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" name="button" value="Watchlist" class="btn btn-secondary">Watchlist</button>
+        </form>
+    </div>
+    
+    <h4></h4>
+    <div>
+        <img src="{{ auctionlisting.image.url }}" alt="image" style="width: 300px; height: auto">
+    </div>
+
+    <div>
+        <p>{{ auctionlisting.description }}</p>
+        <h3>Current Price: ${{ auctionlisting.currentprice }}</h3>
+        <p><strong>{{ message }}</strong></p>
+        <form action="{% url 'auctionlisting' auctionlisting.id %}" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="bid"><strong>{{ auctionlisting.bids.count }}</strong> bid(s) so far. Your bid is the current bid </label>
+            </div>
+            <div class="form-group">
+                <strong>{{ form.as_p }}</strong>
+            </div>
+            <div class="form-group">
+                <input type="submit" name="button" class="btn btn-primary" value="Place Bid">
+            </div>
+        </form>
+    </div>
+
+    <div>
+        <h4>Details</h4>
+        <ul>
+            <li>Created by: <strong>{{ auctionlisting.seller }}</strong></li>
+            <li>Category: <strong>{{ auctionlisting.category.category }}</strong></li>
+            <li>Date: <strong>{{ auctionlisting.date }}</strong></li>
+            {% if auctionlisting.listinginactive %}
+                <li><strong>Winner: </strong>{{ auctionlisting.bids.last.user.username }}</li>
+            {% endif %}
+        </ul>
+        {% if user.username == auctionlisting.seller.username and not auctionlisting.listinginactive %}
+        <form action="{% url 'auctionlisting' auctionlisting.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" name="button" class="btn btn-danger" value="Close">Close</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div>
+        <h4></h4>
+        <a href="{% url 'comment' auctionlisting.id %}"><span class="btn btn-primary">Add a Comment</span></a>
+
+        {% for comment in auctionlisting.comments.all %}
+        <div class="container m3-5 p-2 border">
+            <p><strong>{{ comment.user }}</strong></p>
+            <p class="mt-n2">{{ comment.comment }}</p>
+            <p class="mt-n3"><small>{{ comment.date }}</small></p>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+    <h2>Create a New Category:</h2>
+    <div class="container border p-3 m-3">
+        <form action="{% url 'createcategory' %}" method="post">
+            {% csrf_token %}
+            <div class="alert alert-info" role="alert">
+                <strong>{{ form.as_p }}</strong>
+            </div>
+            <input type="submit" value="Create" class="btn btn-primary">
+        </form>
+    </div>
+{% endblock %}
