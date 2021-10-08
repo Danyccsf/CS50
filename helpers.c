@@ -89,7 +89,7 @@ RGBTRIPLE getNewPixel(int i, int j, int height, int width, RGBTRIPLE image[heigh
     // This moves one step back and one step forward
     for (int si = -1; si <= 1; si++)
     {
-        for ( int sj = -1; sj <= 1; sj++)
+        for (int sj = -1; sj <= 1; sj++)
         {
             // Update the new pixels
             int newi = i + si;
