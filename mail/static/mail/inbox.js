@@ -92,7 +92,7 @@ function load_mailbox(mailbox) {
 }
 
 // (View Email)
-function load_email(id, mailbox) {
+function load_email(email_id, mailbox) {
     // this flag is going to be enabled if the mailbox parameter is sent
     let param = false;
     console.log(mailbox)
@@ -105,7 +105,7 @@ function load_email(id, mailbox) {
     document.querySelector('#emails-view').style.display = 'none';
 
     // send a PUT request to update whether an email is read or not
-    fetch(`/emails/${id}`, {
+    fetch(`/emails/${email_id}`, {
         method: 'PUT',
         body: JSON.stringify({
                 read: true
@@ -114,7 +114,7 @@ function load_email(id, mailbox) {
 
     // Application should show the email’s sender, recipients, subject, timestamp, and body
     // Includes two buttons: archive and unarchive
-    fetch(`/emails/${id}`)
+    fetch(`/emails/${email_id}`)
         .then(response => response.json())
         .then(email => {
             console.log(email);
@@ -141,7 +141,7 @@ function load_email(id, mailbox) {
             document.querySelector('#archive').addEventListener('click', () => {
 
                 // PUT request to mark an email as archived or unarchived
-                fetch(`/emails/${id}`, {
+                fetch(`/emails/${email_id}`, {
                     method: 'PUT',
                     body: JSON.stringify({
                         archived: !email.archived
