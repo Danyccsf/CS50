@@ -140,14 +140,17 @@ void add_pairs(void)
     {
         for (int j = 0; j < candidate_count; j++)
         {
+            // * If i is not preferred over j, skip
             if (i < j)
             {
-                // * Add all pairs of candidates where one candidate is preferred to the pairs array.
+                // * If i is preferred over j, add to pairs
                 if (preferences[i][j] > preferences[j][i])
                 {
-                    // * Update the global variable pair_count to be the number of pairs of candidates.
                     pairs[pair_count].winner = i;
                     pairs[pair_count].loser = j;
+
+                    // * Update the global variable pair_count to be the number of pairs of candidates.
+                    pair_count++;
                 }
             }
         }
