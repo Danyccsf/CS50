@@ -33,6 +33,7 @@ void add_pairs(void);
 void sort_pairs(void);
 void lock_pairs(void);
 void print_winner(void);
+bool has_cycle(int a, int b);
 
 int main(int argc, string argv[])
 {
@@ -101,10 +102,9 @@ int main(int argc, string argv[])
 bool vote(int rank, string name, int ranks[])
 {
     // TODO
-    // * Iterate over candidates and check if name matches any in the array
     for (int i = 0; i < candidate_count; i++)
     {
-        if (strcmp(name, candidates[i]) == 0)
+        if (!strcmp(name, candidates[i]))
         {
             ranks[rank] = i;
             return true;
@@ -117,15 +117,11 @@ bool vote(int rank, string name, int ranks[])
 void record_preferences(int ranks[])
 {
     // TODO
-    // * Update the global preferences array to add the current voter’s preferences.
-    for (int i = 0; i < candidate_count; i++)
+    for (int rank = 0; rank < candidate_count; rank++)
     {
-        for (int j = 0; j < candidate_count; j++)
+        for (int col = rank+1; col < candidate_count; col++)
         {
-            if (i < j)
-            {
-                preferences[ranks[i]][ranks[j]]++;
-            }
+            preferences[ranks[rank]][ranks[col]] += 1;
         }
     }
     return;
@@ -135,87 +131,101 @@ void record_preferences(int ranks[])
 void add_pairs(void)
 {
     // TODO
-    // * Iterate over the preferences array.
     for (int i = 0; i < candidate_count; i++)
     {
         for (int j = 0; j < candidate_count; j++)
         {
-            // * If i is not preferred over j, skip
-            if (i < j)
+            if (preferences[i][j] > preferences[j][i])
             {
-                // * If i is preferred over j, add to pairs
-                if (preferences[i][j] > preferences[j][i])
-                {
-                    pairs[pair_count].winner = i;
-                    pairs[pair_count].loser = j;
-
-                    // * Update the global variable pair_count to be the number of pairs of candidates.
-                    pair_count++;
-                }
+                pair new_pair = {i, j};
+                pairs[pair_count] = new_pair;
+                pair_count += 1;
             }
         }
     }
     return;
 }
 
+int pair_weight(i)
+{
+    int pair_winner = pairs[i].winner;
+    int pair_loser = pairs[i].loser;
+
+    return preferences[pair_winner][pair_loser] ;
+}
 // Sort pairs in decreasing order by strength of victory
 void sort_pairs(void)
 {
-    // TODO
-    // * Iterate over the pairs array.
-    for (int i = 0; i < pair_count; i++)
-    {
-        for (int j = i + 1; j < pair_count; j++)
-        {
-            // * If the current pair is stronger than the pair at the current index, swap the two pairs.
-            if (preferences[pairs[i].winner][pairs[i].loser] < preferences[pairs[j].winner][pairs[j].loser])
-            {
-                pair pair_temp = pairs[i];
-                pairs[i] = pairs[j];
-                pairs[j] = pair_temp;
-            }
-        }
-    }
-    return;
+   // TODO
+   // Reverse Selection Sort so we have descending order
+   for (int i = pair_count-1; i >= 0; i--)
+      {
+      int min_weight = pair_weight(i);
+      int min_idx = i;
+      for (int j = i-1; j >= 0; j--){
+         if(pair_weight(j) < min_weight){
+            min_weight = pair_weight(j);
+            min_idx = j;
+         }
+      }
+
+      //Swap strongest win with current index
+      pair temp = pairs[min_idx];
+      pairs[min_idx] = pairs[i];
+      pairs[i] = temp;
+   }
+   return;
 }
 
 // Lock pairs into the candidate graph in order, without creating cycles
 void lock_pairs(void)
 {
     // TODO
-    // * Iterate over the pairs array.
     for (int i = 0; i < pair_count; i++)
     {
-        // * If the pair is not locked, check if adding the pair would create a cycle.
-        if (!locked[pairs[i].winner][pairs[i].loser])
+        int winner = pairs[i].winner;
+        int loser = pairs[i].loser;
+
+        if(!has_cycle(winner, loser))
         {
-            // * If so, lock the pair and add the pair to the locked array.
-            if (!locked[pairs[i].loser][pairs[i].winner])
-            {
-                locked[pairs[i].winner][pairs[i].loser] = true;
-                locked[pairs[i].loser][pairs[i].winner] = true;
-            }
+            locked[winner][loser] = true;
         }
     }
     return;
+}
+
+bool has_cycle(int winner, int loser)
+{
+    if (locked[loser][winner] == true)
+    {
+        return true;
+    }
+
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (locked[loser][i] == true && has_cycle(winner,i))
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 // Print the winner of the election
 void print_winner(void)
 {
     // TODO
-    // Print out the name of the candidate who is the source of the graph.
-    // * Iterate over the locked array.
-    for (int i = 0; i < candidate_count; i++)
+    for (int col = 0; col < candidate_count; col++)
     {
-        for (int j = 0; j < candidate_count; j++)
+        for (int row = 0; row < candidate_count; row++)
         {
-            // * Check if the pair is a winner.
-            if (locked[i][j])
+            if (locked[row][col] == true)
             {
-                // * If so, print the name of the winner.
-                printf("%s\n", candidates[i]);
-                return;
+                break;
+            }
+            else if (row == candidate_count - 1)
+            {
+                printf("%s\n", candidates[col]);
             }
         }
     }
