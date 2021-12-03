@@ -244,7 +244,7 @@ void print_winner(void)
         for (int j = 0; j < candidate_count; j++)
         {
             // * If there is an edge pointing from i to j, break out of the loop.
-            if (locked[i][j])
+            if (locked[j][i])
             {
                 break;
             }
@@ -252,7 +252,6 @@ void print_winner(void)
             else if (j == candidate_count - 1)
             {
                 printf("%s\n", candidates[i]);
-                return;
             }
         }
     }
