@@ -55,13 +55,13 @@ unsigned int hash(const char *word)
 {
     // TODO
     // * We use a function that Math using all the letters
-    int sum = 0;                    // * Initialize the variable for adding the ASCII values
+    int addition = 0;                    // * Initialize the variable for adding the ASCII values
 
     // * Iterate through the word and add the ASCII values
     for (int i = 0; i < strlen(word); i++) {
-        sum += tolower(word[i]);    // * tolower make sure the word is lowercase
+        addition += tolower(word[i]);    // * tolower make sure the word is lowercase
     }
-    return (sum % N);           // * sum % N avoids exceeding the size of the table
+    return (addition % N);           // * addition % N avoids exceeding the size of the table
 }
 
 // Loads dictionary into memory, returning true if successful, else false
@@ -80,33 +80,33 @@ bool load(const char *dictionary)
     // * Declare word with a size of LENGTH as in the header file + 1 for the null terminator
     char word[LENGTH + 1];
 
-    // * While fscanf does not reach the end of file, create a new node for each word
+    // * While fscanf does not reach the end of file, create the next node for each word
     while (fscanf(file, "%s", word) != EOF) {
-        node *new_node = malloc(sizeof(node));
+        node *next_node = malloc(sizeof(node));
 
-        // * If new_node is NULL, returns false
-        if (new_node == NULL) {
+        // * If next_node is NULL, returns false
+        if (next_node == NULL) {
             return false;
         }
 
-        strcpy(new_node->word, word);       // * Copy the word to the new node
-        new_node->next = NULL;              // * Set to NULL the last node
+        strcpy(next_node->word, word);       // * Copy the word to the next node
+        next_node->next = NULL;              // * Set to NULL the last node
         int index = hash(word);             // * Get the index of the word
 
         // * Insert node into the hash table at that location
-        new_node->next = table[index];
+        next_node->next = table[index];
 
         // * If the index is not empty, update the head of the linked list
         if (table[index] != NULL) {
-            new_node->next = table[index];
+            next_node->next = table[index];
 
             // * Update the table to point to the new node
-            table[index] = new_node;
+            table[index] = next_node;
         }
 
-        // * If the index is empty, set table to point to the new node
+        // * If the index is empty, set table to point to the next node
         else{
-            table[index] = new_node;
+            table[index] = next_node;
         }
         word_count++;          // * Increment the number of words
     }
