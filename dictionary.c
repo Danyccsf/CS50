@@ -21,7 +21,7 @@ node;
 
 // Number of buckets in hash table
 // * The maximun ASCII value will be the value of z times LENGTH (maximun word length)
-const unsigned int N = 'z' * (LENGTH + 1);        // * + 1 to include the '\0' character
+const unsigned int N = 'z' *(LENGTH + 1);        // * + 1 to include the '\0' character
 
 // Hash table
 node *table[N];
@@ -40,9 +40,11 @@ bool check(const char *word)
     node *cursor = table[index];
 
     // * Traverse linked list, looking for the word
-    while (cursor != NULL) {
+    while (cursor != NULL)
+    {
         // * If the word is found, return true
-        if (strcasecmp(cursor->word, word) == 0) {
+        if (strcasecmp(cursor->word, word) == 0)
+        {
             return true;
         }
         cursor = cursor->next;          // * Otherwise, move to next node
@@ -58,7 +60,8 @@ unsigned int hash(const char *word)
     int addition = 0;                    // * Initialize the variable for adding the ASCII values
 
     // * Iterate through the word and add the ASCII values
-    for (int i = 0; i < strlen(word); i++) {
+    for (int i = 0; i < strlen(word); i++)
+    {
         addition += tolower(word[i]);    // * tolower make sure the word is lowercase
     }
     return (addition % N);           // * addition % N avoids exceeding the size of the table
@@ -72,7 +75,8 @@ bool load(const char *dictionary)
     FILE *file = fopen(dictionary, "r");
 
     // * If file is NULL, returns false
-    if (file == NULL) {
+    if (file == NULL)
+    {
         return false;
     }
 
@@ -81,11 +85,13 @@ bool load(const char *dictionary)
     char word[LENGTH + 1];
 
     // * While fscanf does not reach the end of file, create the next node for each word
-    while (fscanf(file, "%s", word) != EOF) {
+    while (fscanf(file, "%s", word) != EOF)
+    {
         node *next_node = malloc(sizeof(node));
 
         // * If next_node is NULL, returns false
-        if (next_node == NULL) {
+        if (next_node == NULL)
+        {
             return false;
         }
 
@@ -97,7 +103,8 @@ bool load(const char *dictionary)
         next_node->next = table[index];
 
         // * If the index is not empty, update the head of the linked list
-        if (table[index] != NULL) {
+        if (table[index] != NULL)
+        {
             next_node->next = table[index];
 
             // * Update the table to point to the new node
@@ -105,9 +112,11 @@ bool load(const char *dictionary)
         }
 
         // * If the index is empty, set table to point to the next node
-        else{
+        else
+        {
             table[index] = next_node;
         }
+
         word_count++;          // * Increment the number of words
     }
 
@@ -129,14 +138,16 @@ bool unload(void)
     // TODO
     // * Free the linked list
     // * Iterate through the table and free each node
-    for (int i = 0; i < N; i++) {
+    for (int i = 0; i < N; i++)
+    {
 
         node *head = table[i];          // * Get the head pointer of the linked list
         node *cursor = head;            // * The cursor pointer points to the head
         node *tmp = head;               // * Temporary pointer points to the head to avoid losing it
 
         // * While the cursor is not NULL, free the node
-        while (cursor != NULL) {
+        while (cursor != NULL)
+        {
             cursor = cursor->next;      // * Move to the next node
             free(tmp);                  // * Free the node
             tmp = cursor;               // * Move temporary pointer to join with the cursor
