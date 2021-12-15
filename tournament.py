@@ -37,7 +37,7 @@ def main():
     # * Loop N times
     for i in range(N):
 
-    # * Simulate a tournament with those teams and save the result in winner
+        # * Simulate a tournament with those teams and save the result in winner
         winner = simulate_tournament(teams)
 
         # * If the winner is in the dictionary of counts:
@@ -87,6 +87,7 @@ def simulate_tournament(teams):
 
     # * Access the winning team and the value for the team key in the CSV file
     return teams[0]["team"]
+
 
 if __name__ == "__main__":
     main()
