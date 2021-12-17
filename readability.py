@@ -1,6 +1,8 @@
 from cs50 import get_string
 
+
 def main():
+
     # Get input words from user.
     Text1 = get_string("Text: ")
 
@@ -20,8 +22,10 @@ def main():
     else:
         print(f"Grade {index}")
 
+
 # Calculate the number of letters
 def get_letters_num(Text):
+
     # Initialize the number of letters
     global letters
     letters = 0
@@ -34,8 +38,10 @@ def get_letters_num(Text):
             letters += 0
     return letters
 
+
 # Calculate the number of words
 def get_words_num(Text):
+
     # Initialize the number of words and spaces
     global words
     words = 0
@@ -58,8 +64,10 @@ def get_words_num(Text):
         words = spaces + 1
         return words
 
+
 # Calculate the number of sentences
 def get_sentences_num(Text):
+
     # Initialize the number of sentences and special characters
     global sentences
     sentences = 0
@@ -76,6 +84,7 @@ def get_sentences_num(Text):
     # The number of sentences is iqual to the number of special characters
     sentences = spc_char
     return sentences
+
 
 # Call main function
 if __name__ == "__main__":
