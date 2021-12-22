@@ -3,6 +3,7 @@
 import csv        # Module for reading CSV files into memory.
 import sys        # Module gives us access to sys.argv
 
+
 def main():
 
     # # Ensure correct usage:
@@ -30,7 +31,7 @@ def main():
     dna_file.close()
 
     # Create dictionary to store STR counts
-    dna_dictionary= {}
+    dna_dictionary = {}
 
     # Loop over each STR in strs
     for str in strs:
@@ -52,7 +53,7 @@ def main():
     database_file.close()
 
 
-# repeats counts the number of consecutive repeats of a STR in a DNA sequence
+# repeat counts the number of consecutive repeats of a STR in a DNA sequence
 def repeats(str, dna):
 
     # Initialize the maximum number of consecutive repeats to 0.
@@ -66,8 +67,11 @@ def repeats(str, dna):
 
     return max_repeats
 
-# matching checks if the STR counts in the DNA sequence match the STR counts in the CSV file
+
+# Check if the STR counts in the DNA sequence match the STR counts in the CSV file
 def matching(strs, dna_dictionary, row):
+
+    # Loop over each STR in strs
     for str in strs:
 
         # int(x) takes the string x and turns into an integer.
