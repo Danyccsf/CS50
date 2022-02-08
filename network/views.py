@@ -8,7 +8,7 @@ from django.urls import reverse
 
 from .models import User
 
-# Models imported: 
+# Models imported:
 from network.models import User, Post, Follow, Like
 from django import forms
 from django.db.models import OuterRef, Subquery, Count, Exists
@@ -32,20 +32,20 @@ class CreateEditPostForm(forms.Form):
 def index(request):
     # If user is logged in, get the user id, the likes and the posts of the user:
     if request.user.is_authenticated:
-        user = request.session['_auth_user_id'] 
-        likes = Like.objects.filter(post=OuterRef('id'), user_id=user) 
+        user = request.session['_auth_user_id']
+        likes = Like.objects.filter(post=OuterRef('id'), user_id=user)
         posts = Post.objects.filter().order_by('-postdate').annotate(current_like=Count(likes.values('id')))
-    else: 
+    else:
         # Otherwise, get all posts:
         posts = Post.objects.order_by('-postdate').all()
-    
+
     # Paginate the posts, get the current page number and the number of posts per page:
-    paginator = Paginator(posts, MAX_PPP)           
-    pagenumber = request.GET.get('page')           
-    pageobj = paginator.get_page(pagenumber)  
+    paginator = Paginator(posts, MAX_PPP)
+    pagenumber = request.GET.get('page')
+    pageobj = paginator.get_page(pagenumber)
 
     # Render the indexpage.html template with the posts and the paginator:
-    return render(request, "network/index.html", {  
+    return render(request, "network/index.html", {
         # Pass the page object, the form and the form_edit to the template:
         'posts': pageobj,
         'form': CreatePostForm(),
@@ -53,16 +53,16 @@ def index(request):
     })
 
 def following(request):
-    # If user is logged in, get the user id, the likes, the followers and the posts of the user: 
+    # If user is logged in, get the user id, the likes, the followers and the posts of the user:
     if request.user.is_authenticated:
         user = request.session['_auth_user_id']
         followers = Follow.objects.filter(follower=user)
         likes = Like.objects.filter(post=OuterRef('id'), user_id=user)
         posts = Post.objects.filter(user_id__in=followers.values('following_id')).order_by('-postdate').annotate(current_like=Count(likes.values('id')))
-    
+
     # Otherwise, redirect to login page:
     else:
-        return HttpResponseRedirect(reverse("login")) 
+        return HttpResponseRedirect(reverse("login"))
 
     # Paginate the posts, get the current page number and the page object:
     paginator = Paginator(posts, MAX_PPP)
@@ -71,7 +71,7 @@ def following(request):
 
     # Render the following.html template with the posts and the new post form:
     return render(request, "network/following.html", {
-        'posts': pageobj, 
+        'posts': pageobj,
         'form': CreatePostForm()
     })
 
@@ -83,10 +83,10 @@ def postmessage(request):
 
         # If form is valid, get the user id, the post text, create and save a new post to the database:
         if form.is_valid():
-            user = User.objects.get(id=request.session['_auth_user_id']) 
-            text = form.cleaned_data["posttext"]    
-            post = Post(user=user, text=text)       
-            post.save()                            
+            user = User.objects.get(id=request.session['_auth_user_id'])
+            text = form.cleaned_data["posttext"]
+            post = Post(user=user, text=text)
+            post.save()
 
             # Redirect to the index page:
             return HttpResponseRedirect(reverse("index"))
@@ -105,9 +105,9 @@ def editpost(request, id):
         if form.is_valid():
             text = form.cleaned_data["id_edit_text"]
             Post.objects.filter(id=id, user_id=request.session['_auth_user_id']).update(text=text)
-            
+
             return JsonResponse({"result": 'ok', 'text': text})
-        
+
         # Otherwise, return an error message:
         else:
             return JsonResponse({"error": form.errors}, status=400)
@@ -119,23 +119,23 @@ def follow(request, id):
     # If user is logged in, get the user id, the user to follow  and create a new follower:
     try:
         # Default result is 'follow'
-        result = 'follow'                                              
-        user = User.objects.get(id=request.session['_auth_user_id'])    
-        userfollower = User.objects.get(id=id)                      
-        follower = Follow.objects.get_or_create(follower=user, following=userfollower)  
-        
+        result = 'follow'
+        user = User.objects.get(id=request.session['_auth_user_id'])
+        userfollower = User.objects.get(id=id)
+        follower = Follow.objects.get_or_create(follower=user, following=userfollower)
+
         # If the user is already following the follower, delete the follower and change the result to 'unfollow'
         if not follower[1]:
-            Follow.objects.filter(follower=user, following=userfollower).delete() 
+            Follow.objects.filter(follower=user, following=userfollower).delete()
             result = 'unfollow'
-        
-        # Get the total number of followers 
-        totalfollowers = Follow.objects.filter(following=userfollower).count() 
-    
+
+        # Get the total number of followers
+        totalfollowers = Follow.objects.filter(following=userfollower).count()
+
     # Otherwise, redirect to login page:
     except KeyError:
         return HttpResponseBadRequest("Bad Request: no like chosen")
-    
+
     # Return the result and the total number of followers:
     return JsonResponse({"result": result, "totalfollowers": totalfollowers})
 
@@ -143,23 +143,23 @@ def like(request, id):
     # If user is logged in, get the user id, the post id and create a new like:
     try:
         # Default result is 'like'
-        css_class = 'fas fa-heart' 
+        css_class = 'fas fa-heart'
         user = User.objects.get(id=request.session['_auth_user_id'])
         post = Post.objects.get(id=id)
         like = Like.objects.get_or_create(user=user, post=post)
 
         # If the user already liked the post, change the result to 'unlike' and delete the like
         if not like[1]:
-            css_class = 'far fa-heart' 
-            Like.objects.filter(user=user, post=post).delete() 
+            css_class = 'far fa-heart'
+            Like.objects.filter(user=user, post=post).delete()
 
         # Get the total number of likes
         totallikes = Like.objects.filter(post=post).count()
-    
+
     # Otherwise, redirect to login page:
     except KeyError:
         return HttpResponseBadRequest("Bad Request: no like chosen")
-    
+
     # Return the result and the total number of likes:
     return JsonResponse({
         "like": id, "css_class": css_class, "totallikes": totallikes
@@ -167,34 +167,34 @@ def like(request, id):
 
 def profile(request, username):
     # Default value is 0
-    isfollowing = 0  
-    
-    # Get the user object  
-    profileuser = User.objects.get(username=username) 
-    
-    # If user is logged in, get the logged user id, 
+    isfollowing = 0
+
+    # Get the user object
+    profileuser = User.objects.get(username=username)
+
+    # If user is logged in, get the logged user id,
     # check if the logged user is following the profile user,
-    # get the likes of the logged user and get the posts of the profile user:  
+    # get the likes of the logged user and get the posts of the profile user:
     if request.user.is_authenticated:
-        logged_user = request.session['_auth_user_id'] 
-        isfollowing = Follow.objects.filter(follower=logged_user, following=profileuser).count()  
-        likes = Like.objects.filter(post=OuterRef('id'), user_id=logged_user)   
-        posts = Post.objects.filter(user=profileuser).order_by('postdate').annotate(current_like=Count(likes.values('id')))   
-    
+        logged_user = request.session['_auth_user_id']
+        isfollowing = Follow.objects.filter(follower=logged_user, following=profileuser).count()
+        likes = Like.objects.filter(post=OuterRef('id'), user_id=logged_user)
+        posts = Post.objects.filter(user=profileuser).order_by('-postdate').annotate(current_like=Count(likes.values('id')))
+
     # Otherwise, get all the posts of the profile user
     else:
-        posts = Post.objects.filter(user=profileuser).order_by('postdate').all()  
+        posts = Post.objects.filter(user=profileuser).order_by('-postdate').all()
 
     # Get the total number of following and followers
-    totalfollowing = Follow.objects.filter(follower=profileuser).count() 
-    totalfollowers = Follow.objects.filter(following=profileuser).count() 
+    totalfollowing = Follow.objects.filter(follower=profileuser).count()
+    totalfollowers = Follow.objects.filter(following=profileuser).count()
 
     # Paginate the posts, get the current page number and the page object:
-    paginator = Paginator(posts, MAX_PPP)   
-    pagenumber = request.GET.get('page') 
-    pageobj = paginator.get_page(pagenumber) 
+    paginator = Paginator(posts, MAX_PPP)
+    pagenumber = request.GET.get('page')
+    pageobj = paginator.get_page(pagenumber)
 
-    # Render the profile.html template with the profile user, the posts, the isfollowing value, 
+    # Render the profile.html template with the profile user, the posts, the isfollowing value,
     # the total number of following and followers, the new post form and the pagination:
     return render(request, "network/profile.html", {
         "userprofile": profileuser, "posts": pageobj, "isfollowing": isfollowing, 'totalfollowing': totalfollowing, 'totalfollowers': totalfollowers, 'form': CreatePostForm(), 'formedit': CreateEditPostForm()
