@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <title>{% block title %}Social Network{% endblock %}</title>
+        <link
+        rel="stylesheet" 
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" 
+        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" 
+        crossorigin="anonymous"/>
+        <link href="https://use.fontawesome.com/releases/v5.13.0/css/all.css" rel="stylesheet"/>       
+        <link href="{% static 'network/styles.css' %}" rel="stylesheet"/>
+    </head>
+    
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #e3f2fd;">
+            <!-- Replace '#' by {% url 'index' %} -->
+            <a class="navbar-brand" href="{% url 'index' %}">Network</a>
+          
+            <div>
+                <!-- With caches a complex variable under a simpler name -->
+              {% with url_name=request.resolver_match.url_name %}
+              <ul class="navbar-nav mr-auto">
+                {% if user.is_authenticated %}
+                    <!-- If url_name is 'profile' activate this section -->
+                    <li class="nav-item {% if url_name == 'profile' %}active{% endif %}">
+                        <!-- Replace '#' by {% url 'profile' user.username %} -->
+                        <a class="nav-link" href="{% url 'profile' user.username %}"><strong>{{ user.username }}</strong></a>
+                    </li>
+                {% endif %}
+                <!-- If url_name is 'index' activate this section -->
+                <li class="nav-item {% if url_name == 'index' %}active{% endif %}">
+                  <a class="nav-link" href="{% url 'index' %}">All Posts</a>
+                </li>
+                {% if user.is_authenticated %}
+                    <!-- If url_name is 'following' activate this section -->
+                    <li class="nav-item {% if url_name == 'following' %}active{% endif %}">
+                        <!-- Replace '#' by {% url 'following' %} -->
+                        <a class="nav-link" href="{% url 'following' %}">Following</a>
+                    </li>
+                    <!-- If url_name is 'logout' activate this section -->
+                    <li class="nav-item {% if url_name == 'logout' %}active{% endif %}">
+                        <a class="nav-link" href="{% url 'logout' %}">Log Out</a>
+                    </li>
+                {% else %}
+                    <!-- If url_name is 'login' activate this section -->
+                    <li class="nav-item {% if url_name == 'login' %}active{% endif %}">
+                        <a class="nav-link" href="{% url 'login' %}">Log In</a>
+                    </li>
+                    <!-- If url_name is 'register' activate this section -->
+                    <li class="nav-item {% if url_name == 'register' %}active{% endif %}">
+                        <a class="nav-link" href="{% url 'register' %}">Register</a>
+                    </li>
+                {% endif %}
+              </ul>
+              {% endwith %}
+            </div>
+        </nav>
+        
+        <div class="body">
+            {% block body %}
+               
+            {% endblock %}
+
+            <!--- Footer -->
+            <ul class="pagination justify-content-center">
+                {% if posts.has_previous %}
+                <!--- Previous page -->
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ posts.previous_page_number }}">
+                        Previous
+                    </a>
+                </li>
+                {% endif %}
+                
+                <!-- If there are more than one page -->
+                {%if posts.paginator.num_pages > 1 %}
+                    <!-- For each page number --> 
+                    {% for num in posts.paginator.page_range %}
+                        <!-- If the page number is the current page -->
+                        {% if posts.number == num %}
+                        <li class="page-item active">
+                            <!-- Update the page number-->
+                            <a class="page-link">{{ num }}</a>
+                        </li>
+                        <!-- Otherwise:-->
+                        {% elif num > posts.number|add:'-3' and num < posts.number|add:'3' %}
+                        <li class="page-item">
+                            <!-- Update the page number-->
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+
+                {% if posts.has_next %}
+                <!--- Next page -->
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ posts.next_page_number }}">
+                        Next
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </body>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    <script src="{% static 'network/library.js' %}"></script>
+
+</html>

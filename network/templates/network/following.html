@@ -1,0 +1,61 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+<div class="card">
+    <div class="card-body">
+
+        <h2>Following</h2>
+
+        <div id="posts">
+
+            {% for post in posts %}
+
+            <div class="card">
+                <div class="card-body">
+                    <!-- Display the user's username -->
+                    <h5 class="card-title"><a href="{% url 'profile' post.user.username %}">{{post.user.username}}</a></h5>
+                    
+                    {% if post.user_id == user.id %}
+                        <!-- If the user is the owner of the post, display the edit button -->
+                        <a href="#" class="card-link" id="edit_link_{{post.id}}" data-id="{{post.id}}" data-toggle="modal">Edit</a>
+                    {%endif%}
+
+                    <!-- Display the post's text -->
+                    <p class="card-text" id="post_text_{{post.id}}"> {{ post.text }}</p>
+                    <form action="#" method="POST" id="frm_edit_{{post.id}}" data-id="{{post.id}}" style="display: none">
+                        
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                        <!-- Display the post's text -->
+                            {{ formedit.id_edit_text }}
+                        </div>
+
+                        <div id="post_text_alert_{{post.id}}"></div>
+                        
+                        <!-- Display the Close and Save changes buttons -->
+                        <button type="button" data-id="{{post.id}}" id="btn_close_{{post.id}}" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary" id="btnSave">Save changes</button>
+                    </form>
+                    
+                    <!-- Display the post's date -->
+                    <p class="card-text"><small class="text-muted">{{post.postdate}}</small></p>   
+                    
+                    <!-- Display the like button -->
+                    <p class="card-text">
+                        <div data-id="{{post.id}}" class="card-link {% if post.current_like > 0 %} fas {%else%} far {% endif %} fa-heart">&nbsp<small class="text-muted">{{post.like_set.count}}</small></div>
+                    </p>
+                </div>
+            </div>
+            
+            {% empty %}
+                <!-- If there is no post, display the message 'No posts' -->
+                <h2>No posts</h2>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

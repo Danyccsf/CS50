@@ -1,0 +1,23 @@
+<!-- If user is log in, display the post form -->
+{% if user.is_authenticated %}
+
+<!-- A card in Bootstrap is a bordered box with padding around its content -->
+<div class="card">
+    <div class="card-body">
+        <form action="{% url 'postmessage' %}" method="post">
+            
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="posttext" class="h4">New Post</label>
+                <!-- Display the textarea for the user to write their post -->
+                {{ form.posttext }}
+            </div>
+
+            <!-- Display the submit button -->
+            <button type="submit" class="btn btn-primary btn-sm">Post</button>
+        </form>
+    </div>
+</div>
+
+{%endif%}

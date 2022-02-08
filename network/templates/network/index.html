@@ -1,0 +1,85 @@
+{% extends "network/layout.html" %}
+
+<!-- Load static files -->
+{% load static %}   
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Welcome to the Network</h1>
+                <p>
+                    This is the home page of the Network.
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block body %}
+    <!-- TODO -->
+
+<div class="card">
+    <div class="card-body">
+        <h2>All Posts</h2>
+        
+        <!-- Include the post form -->
+        {% include "network/postform.html" %} 
+
+        <div id="posts">
+            {% for post in posts %}
+            <div class="card">
+                <div class="card-body">
+                    <!-- Display the username of the user who posted the post -->
+                    <h5 class="card-title"><a href="{% url 'profile' post.user.username %}">{{post.user.username}}</a></h5>
+                    
+                    <!-- If user is the post creator enable the Edit mode -->
+                    {% if post.user_id == user.id %}
+                        <a href="#" class="card-link" id="edit_link_{{post.id}}" data-id="{{post.id}}" data-toggle="modal">Edit</a>
+                    {% endif %}
+                    
+                    <!-- Display the post text -->
+                    <p class="card-text" id="post_text_{{post.id}}"> {{ post.text }}</p>
+                    <form action="#" method="POST" id="frm_edit_{{post.id}}" data-id="{{post.id}}" style="display: none">
+                        
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <!-- Edit form text input -->
+                            {{ formedit.id_edit_text }}
+                        </div>
+
+                        <!-- Display the error message if the post text is empty -->
+                        <div id="post_text_alert_{{post.id}}"></div>
+                        
+                        <!-- Edit form buttons -->
+                        <div id="div_buttons">
+                            <button type="button" data-id="{{post.id}}" id="btn_close_{{post.id}}" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            <button type="submit" class="btn btn-primary" id="btnSave">Save changes</button>
+                        </div>
+                    </form>
+
+                    <!-- Display the post date -->
+                    <p class="card-text"><small class="text-muted">{{post.postdate}}</small></p>
+                    <p class="card-text">
+
+                        <!-- Display the like button -->
+                        <div data-id="{{post.id}}"
+                            class="card-link {% if post.current_like > 0 %} fas {%else%} far {% endif %} fa-heart">&nbsp<small class="text-muted">{{post.like_set.count}}</small>
+                        </div>
+                    </p>
+                </div>
+            </div>
+
+            <!--If no posts are found display No posts -->
+            {% empty %}
+                <h2>No posts</h2>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

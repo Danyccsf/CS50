@@ -1,0 +1,87 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+<!-- A card in Bootstrap is a bordered box with padding around its content -->
+<div class="card">
+    <div class="card-body">
+        
+        <!-- Display the title and the texts of the card -->
+        <h2 class="card-title">{{userprofile.username}}</h2>
+        <h5 class="card-text"><span id="sp_followers">{{totalfollowers}}</span> Followers</h5>    
+        <h5 class="card-text"><span id="sp_following">{{totalfollowing}}</span> Following</h5>  
+        <p class="card-text"><small class="text-muted"></small></p>
+        
+        {% if user.is_authenticated and user.id != userprofile.id %}
+        <p class="card-text">
+            <!-- If is_following > 0, display "Following"-->
+            {% if isfollowing > 0 %}
+                <button id="btnfollow" data-id="{{userprofile.id}}" type="button" class="btn btn-primary">Following</button>
+            
+            <!-- Else, display "Follow" -->
+            {% else %}
+                <button id="btnfollow" data-id="{{userprofile.id}}" type="button" class="btn btn-outline-primary">Follow</button>
+            {%endif%}
+        </p>
+        {%endif%}
+    </div>
+</div>
+
+<div id="content">
+    <div class="card">
+        <div class="card-body">
+            <h3 >All Posts</h3>
+        </div>
+    </div>
+    
+    {% for post in posts %}
+    <div class="card">
+        <div class="card-body">
+            <!-- Display the username of the user who posted the post --> 
+            <h5 class="card-title"><a href="{% url 'profile' post.user.username %}">{{post.user.username}}</a></h5>
+            
+            {%if post.user_id == user.id %}
+                <!-- If user id is the same as the user who posted the post, enable the Edit mode -->
+                <a href="#" class="card-link" id="edit_link_{{post.id}}" data-id="{{post.id}}" data-toggle="modal">Edit</a>
+            {%endif%}
+            
+            <!-- Display the text of the post -->
+            <p class="card-text" id="post_text_{{post.id}}"> {{ post.text }}</p>
+            <form action="#" method="POST" id="frm_edit_{{post.id}}" data-id="{{post.id}}" style="display: none">
+                
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <!-- Display the text of the post -->
+                    {{ formedit.id_edit_text }}
+                </div>
+                
+                <div id="post_text_alert_{{post.id}}"></div>
+                
+                <div id="div_buttons">
+                    <!-- Display the buttons Close and Save Changes -->
+                    <button type="button" data-id="{{post.id}}" id="btn_close_{{post.id}}" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" id="btnSave">Save changes</button>
+                </div>
+            </form>
+
+            <!-- Display the date of the post -->
+            <p class="card-text"><small class="text-muted">{{post.postdate}}</small></p>
+            <p class="card-text">
+                
+                <!-- Display the number of likes -->
+                <div data-id="{{post.id}}"
+                    class="card-link {% if post.current_like > 0 %} fas {%else%} far {% endif %} fa-heart">&nbsp<small class="text-muted">{{post.like_set.count}}</small>   
+                </div>
+            </p>
+        </div>
+    </div>
+
+    {% empty %}
+        <!-- If there are no posts, display "No posts" -->
+        <h2>No posts</h2>   
+    {% endfor %}
+
+</div>
+
+{% endblock %}
