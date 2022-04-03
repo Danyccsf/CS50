@@ -1,0 +1,48 @@
+{% extends 'quiz/layout.html' %}
+
+{% block body %}
+    {% if request.user.is_authenticated %}
+        
+        <div class="container border p-3 m-3">
+            <h2>Categories</h2>
+        </div>      
+
+        <div class="container p-3 m-3">
+            {% if not category %}
+                <div class="alert alert-info" role="alert">
+                    <h5>No Category available</h5>
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <h5>Click on a Category name to view its Tests</h5>
+                </div>
+            {% endif %} 
+        </div>
+        
+        <div>
+            
+            {% for category in category %}
+                <div class="container border p-3 m-3">
+                    <div class="row">
+                        <div class="col text-left">
+                            <a href="{% url 'specific' category.id %}">
+                                <h3 class="display-6">{{ category.category }}</h3>
+                            </a>  
+                        </div> 
+                        <div class="col text-left">
+                            {% if category.catimage %} 
+                                <img src="{{ category.catimage.url }}" alt="image" style="width: auto; height: 150px">
+                            {% endif %}
+                        </div>
+                         
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="container border p-3 m-3">
+            <h2>Please login to view this page</h2>
+        </div>
+    {% endif %}
+    
+{% endblock %}

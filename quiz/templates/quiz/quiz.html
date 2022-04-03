@@ -1,0 +1,50 @@
+{% extends "quiz/layout.html" %}
+
+{% load static %}
+
+{% block scripts %}
+
+    <script src="{% static 'quiz/quiz.js' %}" defer></script>
+    
+{% endblock %}
+
+{% block title %}
+    <div class="container border p-3 m-3">
+        <!-- Test Title -->
+        {{obj.text}}
+    </div>
+{% endblock %}
+
+{% block body %}
+    <div class="container p-3 m-3">
+
+        <div class="row">
+            <div class="col">
+                <h2 class="display-6">{{obj.text}}</h2>
+                <hr>
+                <p><h4>Score to pass: {{obj.pass_score}}.0%</h4></p> 
+            </div>
+
+            <!-- timer box -->
+            <div class="row">
+                <div class="col">
+                    <h5>Time remaining:</h5>
+                    <div class="col text-right" id="timer-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form for submitting questions and answers -->
+        <form id="quiz-form" class="mt-3 mb-3">                              
+            {% csrf_token %}                                                                 
+            <div id="quiz-box"></div>
+            <hr>
+            <a href="{% url 'index' %}" class="btn btn-danger mt-3">Go Back</a>
+            <button type="submit" class="btn btn-primary mt-3">Submit</button>
+        </form>
+
+        <!-- For submitting quiz results -->
+        <div id="score-box"></div>
+        <div id="result-box"></div>
+    </div>
+{% endblock %}

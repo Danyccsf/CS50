@@ -1,0 +1,30 @@
+{% extends 'quiz/layout.html' %}
+
+{% block body %}
+  <div class="container border p-3 m-3">
+    <h2>Create a New Test</h2>
+  </div>
+  
+  <div class="container border p-3 m-3">
+    <form action="{% url 'createlist' %}" method="POST" enctype="multipart/form-data"> 
+      {% csrf_token %}
+      <div class="alert alert-info" role="alert">
+        <strong>
+        <ul><h5>Test title:&nbsp;&nbsp;<hr>{{ form.text }}</h5></ul>
+        <ul><h5>Category:&nbsp;&nbsp;<hr>{{ form.category }}</h5></ul>
+        <ul><h5>Image:&nbsp;&nbsp;{{ form.image }}</h5></ul>
+        <ul><h5>Number of questions:&nbsp;&nbsp;<hr>{{ form.num_questions }}</h5></ul>
+        <ul><h5>Time:&nbsp;&nbsp;<hr>{{ form.time }}</h5></ul>
+        <ul><h5>Passing score:&nbsp;&nbsp;<hr>{{ form.pass_score }}</h5></ul>
+        <ul><h5>Level:&nbsp;&nbsp;<hr>{{ form.level }}</h5></ul>
+        </strong>
+      </div>
+
+      <!-- Back button -->
+        <a href="{% url 'testfactory' %}" class="btn btn-danger">Back</a>
+
+      <!-- Submit button -->
+        <input type="submit" value="Create" class="btn btn-primary">
+    </form>
+  </div>
+{% endblock %}

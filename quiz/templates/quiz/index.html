@@ -1,0 +1,98 @@
+{% extends "quiz/layout.html" %}
+
+{% load static %}
+
+{% block scripts %}
+
+    <script src="{% static 'quiz/index.js' %}" defer></script>
+    
+{% endblock %}
+
+{% block body %}    
+    {% if request.user.is_authenticated %}
+    
+        <div class="container border p-3 m-3">
+            <h2>Test List</h2>
+        </div>
+
+        <div class="container p-3 m-3">  
+            {% if not quizlist %}
+                <div class="alert alert-info" role="alert">
+                    <h5>No Test available</h5>
+                </div>
+            {% else %}
+                <div class="alert alert-info" role="alert">
+                    <h5>Click on a Test name to start</h5>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Modal -->
+        <div class="modal fade" id="quizModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Start Test</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                </div>
+                <!--- Display Modal information of a Test -->
+                <div class="modal-body" id="modal-body-confirm"></div>
+                <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Back</button>
+                <button type="button" id="start-button" class="btn btn-success">Start</button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        {% for quizlist in quizlist %}
+            <div class="container border p-3 m-3">
+                <div class="row">
+                    <div class="col">
+                        {% if quizlist.image %} 
+                            <img src="{{ quizlist.image.url }}" alt="image" style="width: auto; height: 150px">
+                        {% endif %}
+                    </div>
+                    <div class="col text-left">
+                        <button
+                            class="btn btn-link modal-button"   
+                            data-pk="{{quizlist.pk}}"                
+                            data-quiz="{{quizlist.text}}"
+                            data-question="{{quizlist.num_questions}}"
+                            data-level="{{quizlist.level}}"
+                            data-time="{{quizlist.time}}"
+                            data-pass="{{quizlist.pass_score}}"
+                            data-toggle="modal" 
+                            data-target="#quizModal">
+                            <h3 class="display-6">{{ quizlist.text }}</h3> 
+                        </button>                           
+                        <div class="container">
+                            <h6>Category: {{ quizlist.category.category }}</h6>
+                            <h6>Created by: {{ quizlist.author }}</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+
+    {% else %}
+         
+        <div class="container border p-3 m-3"> 
+            <h2>Tested, the app you can test and share your knowledge!</h2>
+        </div>
+        
+        <div class="container p-3 m-3">
+            <div class="alert alert-info" role="alert">
+                <h5>Please <a href="{% url 'login' %}">Log in here</a> to view the Test List and start a test.</h5>
+            </div>
+            <div class="alert alert-info" role="alert">
+                <h5>Don't have an account? <a href="{% url 'register' %}">Register here</a></h5>
+            </div>
+        </div>
+              
+    {% endif %}
+    
+{% endblock %}
+

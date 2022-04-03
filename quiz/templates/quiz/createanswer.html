@@ -1,0 +1,27 @@
+{% extends 'quiz/layout.html' %}
+
+{% block body %}
+  <div class="container border p-3 m-3">
+    <h2>Create a New Answer</h2>
+  </div>
+
+  <div class="container border p-3 m-3">
+    <form action="{% url 'createanswer' %}" method="POST" enctype="multipart/form-data"> 
+      {% csrf_token %}
+      <div class="alert alert-info" role="alert">
+        <strong>
+        
+        <ul><h5>Question:&nbsp;&nbsp;<hr>{{ form.question }}</h5></ul>
+        <ul><h5>Answer:&nbsp;&nbsp;<hr>{{ form.text }}</h5></ul>
+        <ul><h5>Is correct:&nbsp;&nbsp;{{ form.is_correct }}</h5></ul>
+        </strong>
+      </div>
+
+      <!-- Back button -->
+      <a href="{% url 'testfactory' %}" class="btn btn-danger">Back</a>
+
+      <!-- Submit button -->
+      <input type="submit" value="Create" class="btn btn-primary">
+    </form>
+  </div>
+{% endblock %}

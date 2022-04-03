@@ -1,0 +1,42 @@
+{% extends 'quiz/layout.html' %}
+
+{% block body %}
+    {% if request.user.is_authenticated %}
+        
+        <div class="container border p-3 m-3">
+            <h2>Test Factory</h2>
+        </div>      
+        
+        <div class="container p-3 m-3">
+            
+                <div class="alert alert-info" role="alert">
+                    <h5>Click on the respective names to create your own Categories, Tests, Questions and Answers</h5>
+                </div>
+            
+        </div>
+
+        <div>
+            <div class="container border p-3 m-3">
+                <h3><ul><a href="{% url 'createcategory' %}">Create a New Category</a></ul><h3>
+            </div>
+            
+            <div class="container border p-3 m-3">
+                <h3><ul><a href="{% url 'createlist' %}">Create a New Test</a></ul><h3>
+            </div>
+            
+            <div class="container border p-3 m-3">
+                <h3><ul><a href="{% url 'createquestion' %}">Create New Questions</a></ul><h3>
+            </div>
+            
+            <div class="container border p-3 m-3">
+                <h3><ul><a href="{% url 'createanswer' %}">Create New Answers</a></ul><h3>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="container border p-3 m-3">
+            <h2>Please login to view this page</h2>
+        </div>
+    {% endif %}
+    
+{% endblock %}

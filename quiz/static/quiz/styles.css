@@ -1,0 +1,4 @@
+/* .hide is used to hide the question during the countdown */
+.hide {
+    display: none;
+}

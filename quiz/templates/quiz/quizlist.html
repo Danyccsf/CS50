@@ -1,0 +1,33 @@
+{% extends 'quiz/layout.html' %}
+
+{% block body %}
+    <div class="container border p-3 m-3"></div>
+        <h2>Test List: {{ quizlist.text }}</h2>
+    </div>  
+
+    <div class="container border p-3 m-3">
+        <div>
+            {% if quizlist.image %}
+                <img src="{{ quizlist.image.url }}" alt="image" style="width: auto; height: 150px">
+            {% endif %}
+        </div>
+
+        <div>
+            <p><strong>{{ message }}</strong></p>
+            <form action="{% url 'quizlist' quizlist.id %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <strong>{{ form.as_p }}</strong>
+                </div>
+            </form>
+        </div>
+
+        <div>
+            <h4>Details</h4>
+            <ul>
+                <li>Created by: <strong>{{ quizlist.author }}</strong></li>
+                <li>Category: <strong>{{ quizlist.category.category }}</strong></li>
+            </ul>
+        </div>
+    </div>
+{% endblock %}
