@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+
+            // Run Script once DOM is loaded
+            document.addEventListener('DOMContentLoaded', function() {
+
+                // For multiple-choice trivia question
+
+                // For Question 1
+                // If a user clicks on a correct answer button, it should turn green
+                let correct = document.querySelector('.correct');
+                correct.addEventListener('click', function() {
+                    correct.style.backgroundColor = 'green';
+
+                    // A text should appear beneath the question that says “Correct”.
+                    document.querySelector('#feedback1').innerHTML = 'Correct!';
+                });
+
+                // If a user clicks on an incorrect answer button, it should turn red
+                let incorrects = document.querySelectorAll('.incorrect');
+                for (let i = 0; i < incorrects.length; i++) {
+                    incorrects[i].addEventListener('click', function() {
+                        incorrects[i].style.backgroundColor = 'red';
+
+                        // A text should appear beneath the question that says “Incorrect”.
+                        document.querySelector('#feedback1').innerHTML = 'Incorrect!';
+                    });
+                }
+
+                // For Question 2
+                let correct1 = document.querySelector('.correct1');
+                correct1.addEventListener('click', function() {
+                    correct1.style.backgroundColor = 'green';
+                    document.querySelector('#feedback1-1').innerHTML = 'Correct!';
+                });
+
+                let incorrects1 = document.querySelectorAll('.incorrect1');
+                for (let i = 0; i < incorrects1.length; i++) {
+                    incorrects1[i].addEventListener('click', function() {
+                        incorrects1[i].style.backgroundColor = 'red';
+                        document.querySelector('#feedback1-1').innerHTML = 'Incorrect!';
+                    });
+                }
+
+                // For Question 3
+                let correct2 = document.querySelector('.correct2');
+                correct2.addEventListener('click', function() {
+                    correct2.style.backgroundColor = 'green';
+                    document.querySelector('#feedback1-2').innerHTML = 'Correct!';
+                });
+
+                let incorrects2 = document.querySelectorAll('.incorrect2');
+                for (let i = 0; i < incorrects2.length; i++) {
+                    incorrects2[i].addEventListener('click', function() {
+                        incorrects2[i].style.backgroundColor = 'red';
+                        document.querySelector('#feedback1-2').innerHTML = 'Incorrect!';
+                    });
+                }
+
+                // For a text-based free response question
+
+                // For Question 1
+                document.querySelector('#check').addEventListener('click', function() {
+                    // If the user types the correct answer and presses the check button,
+                    // the input field should turn green
+                    let input = document.querySelector('input');
+                    if (input.value === 'France') {
+                        input.style.backgroundColor = 'green';
+
+                        // A text should appear beneath the question that says “Correct”.
+                        document.querySelector('#feedback2').innerHTML = 'Correct!';
+                    } else {
+                        // If the user types the incorrect answer and presses the check button,
+                        // the input field should turn red
+                        input.style.backgroundColor = 'red';
+
+                        // A text should appear beneath the question that says “Incorrect”.
+                        document.querySelector('#feedback2').innerHTML = 'Incorrect!';
+                    }
+                })
+
+                // For Question 2
+                document.querySelector('#check2').addEventListener('click', function() {
+                    let input2 = document.querySelector('#input2');
+                    if (input2.value === 'Carlsen') {
+                        input2.style.backgroundColor = 'green';
+                        document.querySelector('#feedback2-1').innerHTML = 'Correct!';
+                    } else {
+                        input2.style.backgroundColor = 'red';
+                        document.querySelector('#feedback2-1').innerHTML = 'Incorrect!';
+                    }
+                })
+
+                // For Question 3
+                document.querySelector('#check3').addEventListener('click', function() {
+                    let input3 = document.querySelector('#input3');
+                    if (input3.value === 'Bolt') {
+                        input3.style.backgroundColor = 'green';
+                        document.querySelector('#feedback2-2').innerHTML = 'Correct!';
+                    } else {
+                        input3.style.backgroundColor = 'red';
+                        document.querySelector('#feedback2-2').innerHTML = 'Incorrect!';
+                    }
+                })
+            });
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <hr>
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                <!-- use an h3 heading for the text of your question -->
+
+                <!-- Question 1-->
+                <h3>What is the capital of Peru?</h3>
+                <!--have one button for each of the possible answer choices.
+                    There should be at least three answer choices, of which exactly one should be correct.-->
+                <button class="correct">Lima</button>
+                <button class="incorrect">New York</button>
+                <button class="incorrect">Paris</button>
+
+                <!-- The text field should be empty when the page loads. -->
+                <!-- It is a place we can add text later ti give the user feedback. -->
+                <p id="feedback1"></p>
+
+                <!-- Question 2 -->
+                <h3>Where is the city of Berlin located?</h3>
+                <button class="correct1">Germany</button>
+                <button class="incorrect1">Canada</button>
+                <button class="incorrect1">Argentina</button>
+                <p id="feedback1-1"></p>
+
+                <!-- Question 3 -->
+                <h3>Which is not a continent?</h3>
+                <button class="correct2">Australia</button>
+                <button class="incorrect2">Europe</button>
+                <button class="incorrect2">Asia</button>
+                <p id="feedback1-2"></p>
+            </div>
+            <hr>
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+
+                <!-- Question 1 -->
+                <!-- use an h3 heading for the text of your question -->
+                <h3>What is the last name of the current word champion of Soccer?</h3>
+                <!-- use an input field to let the user type a response -->
+                <input type="text" placeholder="Your Answer">
+                <!-- use a button to let the user confirm their answer -->
+                <button id="check">Check Answer</button>
+                <p id="feedback2"></p>
+
+                <!-- Question 2 -->
+                <h3>Who is the last name of the current World Chess Champion?</h3>
+                <input id="input2" type="text" placeholder="Your Answer">
+                <button id="check2">Check Answer</button>
+                <p id="feedback2-1"></p>
+
+                <!-- Question 3 -->
+                <h3>Who is the last name of the fastest athlete of all time?</h3>
+                <input id="input3" type="text" placeholder="Your Answer">
+                <button id="check3">Check Answer</button>
+                <p id="feedback2-2"></p>
+            </div>
+            <hr>
+        </div>
+    </body>
+</html>
