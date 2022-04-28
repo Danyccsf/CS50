@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+
+        <title>My Webpage</title>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                let greet = document.querySelector('.greet');
+                document.querySelector('#accordionExample').style.display = 'none';
+                greet.addEventListener('click', function() {
+                    document.querySelector('.greet').style.display = 'none';
+                    document.querySelector('#alert1').style.display = 'none';
+                    document.querySelector('#accordionExample').style.display = 'block';
+                });
+            });
+        </script>
+
+    </head>
+
+    <body>
+        <div class="container-border">
+            <h1>Homepage</h1>
+        </div>
+
+        <div class="container">
+          <!-- this is nav bar common to all html files from bootstrap -->
+          <nav class="navbar navbar-expand-lg navbar-light justify-content-center">
+            <ul class="navbar-nav mr -auto mt-2 mt-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home -</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">Introducing Myself -</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="favoritehobby.html">My Favorite Hobby -</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="interest.html">Topic of interest</a>
+                </li>
+            </ul>
+          </nav>
+        </div>
+
+        <br>
+
+        <div class="container">
+          <br>
+            <h2 id="message">My Favorite Hobby</h2>
+          <br>
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+
+                        <div class="alert alert-info" role="alert" id="alert1">
+                          <h5>Please, click on the button below to display more information:</h5>
+                        </div>
+                        <button class="greet">Contents</button>
+
+                        <div class="accordion" id="accordionExample">
+                            <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                  Play Chess
+                                  </button>
+                              </h2>
+                              <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                <div class="accordion-body">
+                                  <strong>Chess is more than a game.</strong> Chess is my favorite hobby.
+                                  It is considered a science sport due to the degree of complexity that can be achieved.
+                                  Two players face each other.
+                                  One drives 16 black pieces and the other the same but with white pieces.
+                                  The objective is to win the confrontation by threatening the capture of the opposing king
+                                  to the point that he has no escape.
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Aspects I like about chess
+                                  </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                  <div class="accordion-body">
+                                    <strong>Chess is the Gymnastics of the brain.</strong> The practice of chess, improves memory,
+                                    concentration, promotes logical and critical thinking.
+                                    We learn to solve problems and make decisions.
+                                    Develops imagination and creativity and it is a way to socialize.
+                                    It is important to mention that the aspects of the game that attract me the most
+                                    are those related to tactics and strategy.
+                                  </div>
+                                </div>
+                              </div>
+                          </div>
+
+                          <hr>
+                          <div>
+                            <br>
+                            <a href="about.html"><h6>Previous Page</h6></a>
+                          </div>
+
+                          <div>
+                            <br>
+                            <a href="interest.html"><h6>Next Page</h6></a>
+                          </div>
+
+                    </div>
+
+                    <div class="col">
+                      <i>A game of chess at the moment when the white knight is moved by the player.</i>
+                      <img src="chess.jpg" alt="chess" width="451" height="301">
+                      <p>Both the player with white pieces and the player with black pieces initially have 8 pawns,
+                        two knights, two bishops, two rooks, a queen and a king.
+                        Each type of piece has a different movement which also determines its value.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
