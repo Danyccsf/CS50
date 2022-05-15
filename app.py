@@ -259,7 +259,7 @@ def register():
 
         # Ensure username was submitted
         if not username:
-            return apology("Must provide username", 403)
+            return apology("Must provide username", 400)
 
         # Ensure password was submitted
         elif not password:
@@ -271,14 +271,14 @@ def register():
 
         # Ensure password and password confirmation match
         elif password != confirmation:
-            return apology("passwords do not match", 403)
+            return apology("passwords do not match", 400)
 
         # Query database for username
         rows = db.execute("SELECT * FROM users WHERE username = ?", request.form.get("username"))
 
         # Ensure username is not already taken
         if len(rows) != 0:
-            return apology("username already taken", 403)
+            return apology("username already taken", 400)
 
         # Store hash of password
         hash = generate_password_hash(password)
