@@ -68,11 +68,8 @@ def index():
 
     gtotal = cash + total
 
-    cashusd = usd(cash)
-    gtotalusd = usd(gtotal)
-
     # return the user's information
-    return render_template("index.html", operations=operations_db, cashusd=cashusd, gtotalusd=gtotalusd)
+    return render_template("index.html", operations=operations_db, cash=cash, gtotal=gtotal)
 
 
 @app.route("/buy", methods=["GET", "POST"])
@@ -104,7 +101,6 @@ def buy():
 
         try:
             shares = int(request.form.get("shares"))
-
         except ValueError:
             return apology("shares must be a positive integer", 400)
 
@@ -119,10 +115,6 @@ def buy():
         # Ensure shares is not fractional
         if shares % 1 != 0:
             return apology("The number of shares must be a whole number")
-
-        # Ensure shares is numerical
-        # if not shares.isnumeric():
-            # return apology("The number of shares must be a number")
 
         # Check if user can afford the stock
         # Calculate the total value of the stock bought by user and store it in a variable

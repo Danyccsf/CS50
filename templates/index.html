@@ -46,7 +46,7 @@
                 <td></td>
                 <!-- User’s current cash balance -->
                 <th scope="col">Cash</th>
-                <th scope="col">{{ cashusd }}</th>
+                <th scope="col">{{ cash | usd }}</th>
             </tr>
 
             <tr>
@@ -54,7 +54,7 @@
                 <td></td>
                 <!-- Grand total (i.e., stocks’ total value plus cash) -->
                 <th scope="col">TOTAL</th>
-                <th scope="col">{{ gtotalusd }}</th>
+                <th scope="col">{{ gtotal | usd }}</th>
             </tr>
         </tfoot>
     </table>
