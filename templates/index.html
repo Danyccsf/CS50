@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Index
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-3 mb-3">
+        <h1>Index</h1>
+    </div>
+
+    <!-- Table containing all the information about all of the stocks -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Shares</th>
+                <th scope="col">Price</th>
+                <th scope="col">Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for db in operations %}
+                <tr>
+                    <!-- all stocks owned -->
+                    <td>{{ db.symbol }}</td>
+
+                    <!-- number of shares of each stock -->
+                    <td>{{ db.shares }}</td>
+
+                    <!-- current price of each stock -->
+                    <td>${{ db.price }}</td>
+
+                    <!-- Total value of each holding -->
+                    <td>${{ db.shares * db.price }}</td>
+
+                </tr>
+            {% endfor %}
+        </tbody>
+
+        <!-- tfoot is used to display the total value of all stocks -->
+        <tfoot>
+            <tr>
+                <td></td>
+                <td></td>
+                <!-- User’s current cash balance -->
+                <th scope="col">Cash</th>
+                <th scope="col">{{ cashusd }}</th>
+            </tr>
+
+            <tr>
+                <td></td>
+                <td></td>
+                <!-- Grand total (i.e., stocks’ total value plus cash) -->
+                <th scope="col">TOTAL</th>
+                <th scope="col">{{ gtotalusd }}</th>
+            </tr>
+        </tfoot>
+    </table>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-3 mb-3">
+        <h1>Sell</h1>
+    </div>
+
+    <!-- Submits to /quote via POST.  -->
+    <form action="/sell" method="post">
+        <!-- Implements an input text field whose name is symbol for the quote symbol -->
+        <div class="mb-3">
+            <!-- User input implemented as a select menu whose name is symbol -->
+            <select class="form-control mx-auto w-auto" name="symbol">
+
+                <!-- Every option that would be displayed it's the symbol we got to the backend -->
+                {% for symbol in symbols %}
+                    <option value="{{ symbol }}">{{ symbol }}</option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <!-- Implements a field whose name is shares. -->
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="shares" placeholder="Shares" type="number">
+        </div>
+        <!-- submit button -->
+        <button class="btn btn-primary" type="submit">Sell</button>
+    </form>
+
+{% endblock %}

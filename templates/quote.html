@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quote
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-3 mb-3">
+        <h1>Quote</h1>
+    </div>
+    <!-- Submits to /quote via POST.  -->
+    <form action="/quote" method="post">
+        <!-- Implements an input text field whose name is symbol for the quote symbol -->
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="symbol" placeholder="Symbol" type="text">
+        </div>
+        <!-- submit button -->
+        <button class="btn btn-primary" type="submit">Quote</button>
+    </form>
+
+{% endblock %}

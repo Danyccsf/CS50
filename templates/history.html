@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-3 mb-3">
+        <h1>History</h1>
+    </div>
+
+    <!-- Table containing all the information about all of the stocks -->
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Shares Bought(+)/Sold(-)</th>
+                <th scope="col">Price</th>
+                <th scope="col">Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for db in operations %}
+                <tr>
+                    <!-- all stocks owned -->
+                    <td>{{ db.symbol }}</td>
+
+                    <!-- number of shares of each stock -->
+                    <td>{{ db.shares }}</td>
+
+                    <!-- current price of each stock -->
+                    <td>${{ db.price }}</td>
+
+                    <!-- Date of the operation -->
+                    <td>{{ db.date }}</td>
+
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

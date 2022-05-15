@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quoted
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-3 mb-3">
+        <h1>Quoted</h1>
+    </div>
+
+    <!-- Display the values from lookup function -->
+    <h3>Name: {{ name }}</h3>
+    <h3>Price: {{ price }}</h3>
+    <h3>Symbol: {{ symbol }}</h3>
+
+{% endblock %}

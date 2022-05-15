@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-3 mb-3">
+        <h1>Buy</h1>
+    </div>
+    <!-- Submits to /quote via POST.  -->
+    <form action="/buy" method="post">
+        <!-- Implements an input text field whose name is symbol for the quote symbol -->
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="symbol" placeholder="Symbol" type="text">
+        </div>
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="shares" placeholder="Shares" type="number">
+        </div>
+        <!-- submit button -->
+        <button class="btn btn-primary" type="submit">Buy</button>
+    </form>
+
+{% endblock %}
