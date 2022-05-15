@@ -121,8 +121,8 @@ def buy():
             return apology("The number of shares must be a whole number")
 
         # Ensure shares is numerical
-        if not shares.isnumeric():
-            return apology("The number of shares must be a number")
+        # if not shares.isnumeric():
+            # return apology("The number of shares must be a number")
 
         # Check if user can afford the stock
         # Calculate the total value of the stock bought by user and store it in a variable
