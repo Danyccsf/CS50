@@ -33,7 +33,7 @@
                     <td>{{ db.price | usd }}</td>
 
                     <!-- Total value of each holding -->
-                    <td>{{ db.shares * db.price | usd }}</td>
+                    <td>{{ (db.shares * db.price) | usd }}</td>
 
                 </tr>
             {% endfor %}
