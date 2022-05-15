@@ -109,7 +109,7 @@ def buy():
             return apology("Must provide a number of shares")
 
         # Ensure shares is a positive integer
-        if shares < 0:
+        if shares <= 0:
             return apology("The number of shares must be a positive integer")
 
         # Ensure shares is not fractional
@@ -339,7 +339,7 @@ def sell():
             return apology("Must enter a number of shares")
 
         # Render an apology if the input is not a positive integer.
-        elif shares < 0:
+        elif shares <= 0:
             return apology("Must enter a positive number of shares")
 
         # Calculate the total value of the stock sold by user and store it in a variable
@@ -454,7 +454,7 @@ def addcash():
             return apology("Must enter a number of cash")
 
         # Render an apology if the input is not a positive number.
-        elif cash < 0:
+        elif cash <= 0:
             return apology("Must enter a positive number of cash")
 
         # Get the user's cash data from the database
