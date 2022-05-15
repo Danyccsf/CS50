@@ -267,7 +267,7 @@ def register():
 
         # Ensure password confirmation was submitted
         elif not confirmation:
-            return apology("Must provide password confirmation", 403)
+            return apology("Must provide password confirmation", 400)
 
         # Ensure password and password confirmation match
         elif password != confirmation:
