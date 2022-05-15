@@ -111,6 +111,14 @@ def buy():
         if shares < 0:
             return apology("The number of shares must be a positive integer")
 
+        ## Ensure shares is not fractional
+        if shares % 1 != 0:
+            return apology("The number of shares must be a whole number")
+
+        # Ensure shares is numerical
+        if not shares.isnumeric():
+            return apology("The number of shares must be a number")
+
         # Check if user can afford the stock
         # Calculate the total value of the stock bought by user and store it in a variable
         operation_value = stock_symbol["price"] * shares
