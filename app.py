@@ -51,7 +51,8 @@ def index():
 
     # Get the user information
     # Group by symbol and SUM(shares) are used to get the total number of shares of each stock the user owns
-    operations_db = db.execute("SELECT symbol, SUM(shares) AS shares, price FROM operations WHERE user_id = :user_id GROUP BY symbol", user_id=user_id)
+    operations_db = db.execute(
+        "SELECT symbol, SUM(shares) AS shares, price FROM operations WHERE user_id = :user_id GROUP BY symbol", user_id=user_id)
 
     # Select cash from the users table
     cash_db = db.execute("SELECT cash FROM users WHERE id = :user_id", user_id=user_id)
@@ -109,7 +110,7 @@ def buy():
             return apology("Must provide a number of shares")
 
         # Ensure shares is a positive integer
-        if shares <= 0:
+        if shares < 0:
             return apology("The number of shares must be a positive integer")
 
         # Ensure shares is not fractional
@@ -142,7 +143,8 @@ def buy():
         date = datetime.datetime.now()
 
         # Insert the stock bought into the database
-        db.execute("INSERT INTO operations (user_id, symbol, shares, price, date) VALUES (:user_id, :symbol, :shares, :price, :date)", user_id=user_id, symbol=stock_symbol["symbol"], shares=shares, price=stock_symbol["price"], date=date)
+        db.execute("INSERT INTO operations (user_id, symbol, shares, price, date) VALUES (:user_id, :symbol, :shares, :price, :date)",
+                   user_id=user_id, symbol=stock_symbol["symbol"], shares=shares, price=stock_symbol["price"], date=date)
 
         # Display a flash message to the user
         flash("You Bought the share!")
@@ -170,7 +172,6 @@ def history():
 
     # return the user's transactions
     return render_template("history.html", operations=operations)
-
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -306,6 +307,7 @@ def register():
     else:
         return render_template("register.html")
 
+
 @app.route("/sell", methods=["GET", "POST"])
 @login_required
 def sell():
@@ -339,7 +341,7 @@ def sell():
             return apology("Must enter a number of shares")
 
         # Render an apology if the input is not a positive integer.
-        elif shares <= 0:
+        elif shares < 0:
             return apology("Must enter a positive number of shares")
 
         # Calculate the total value of the stock sold by user and store it in a variable
@@ -352,7 +354,8 @@ def sell():
         user_cash = user_cash_dic[0]["cash"]
 
         # Query database for the number of shares of the stock the user owns
-        shares_owned_db = db.execute("SELECT shares FROM operations WHERE user_id = ? AND symbol = ? GROUP BY symbol", user_id, symbol)
+        shares_owned_db = db.execute(
+            "SELECT shares FROM operations WHERE user_id = ? AND symbol = ? GROUP BY symbol", user_id, symbol)
 
         # Get the number of shares the user owns
         shares_owned = shares_owned_db[0]["shares"]
@@ -373,7 +376,8 @@ def sell():
         date = datetime.datetime.now()
 
         # Insert the stock sold into the database
-        db.execute("INSERT INTO operations (user_id, symbol, shares, price, date) VALUES (?, ?, ?, ?, ?)", user_id, symbol, (-1)*shares, stock_symbol["price"], date)
+        db.execute("INSERT INTO operations (user_id, symbol, shares, price, date) VALUES (?, ?, ?, ?, ?)",
+                   user_id, symbol, (-1)*shares, stock_symbol["price"], date)
 
         # Display a flash message to the user
         flash("Sold!")
@@ -388,9 +392,9 @@ def sell():
 
         # Render sell.html passing the symbols of the stocks the user owns as a parameter
         # the loop is used to display the symbols of the stocks the user owns in a dropdown menu
-        return render_template("sell.html", symbols = [row["symbol"] for row in symbols_user])
+        return render_template("sell.html", symbols=[row["symbol"] for row in symbols_user])
 
-# User can change their password
+
 @app.route("/changepassword", methods=["GET", "POST"])
 @login_required
 def changepassword():
@@ -433,7 +437,7 @@ def changepassword():
         # When requested via GET, display a form to change password
         return render_template("changepassword.html")
 
-# User can add cash to their account
+
 @app.route("/addcash", methods=["GET", "POST"])
 @login_required
 def addcash():
@@ -454,7 +458,7 @@ def addcash():
             return apology("Must enter a number of cash")
 
         # Render an apology if the input is not a positive number.
-        elif cash <= 0:
+        elif cash < 0:
             return apology("Must enter a positive number of cash")
 
         # Get the user's cash data from the database
@@ -478,5 +482,3 @@ def addcash():
     else:
         # When requested via GET, display a form to add cash
         return render_template("addcash.html")
-
-
