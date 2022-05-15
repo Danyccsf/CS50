@@ -101,23 +101,29 @@ def buy():
 
         # Require that a user input a number of shares
         # int is used to check the user can only buy whole shares
-        shares = int(request.form.get("shares"))
+
+        try:
+            shares = int(request.form.get("shares"))
+        except ValueError:
+            return apology("shares must be a positive integer", 400)
+            
+        # shares = int(request.form.get("shares"))
 
         # Render an apology if shares is blank or does not exist
-        if not shares:
-            return apology("Must provide a number of shares")
+        #if not shares:
+            #return apology("Must provide a number of shares")
 
         # Ensure shares is a positive integer
-        if shares < 0:
-            return apology("The number of shares must be a positive integer")
+        #if shares < 0:
+            #return apology("The number of shares must be a positive integer")
 
         ## Ensure shares is not fractional
-        if shares % 1 != 0:
-            return apology("The number of shares must be a whole number")
+        #if shares % 1 != 0:
+            #return apology("The number of shares must be a whole number")
 
         # Ensure shares is numerical
-        if not shares.isnumeric():
-            return apology("The number of shares must be a number")
+        #if not shares.isnumeric():
+            #return apology("The number of shares must be a number")
 
         # Check if user can afford the stock
         # Calculate the total value of the stock bought by user and store it in a variable
