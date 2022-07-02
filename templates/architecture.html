@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+    <head>
+        Architecture
+    </head>
+
+    {% block body %}
+    <body>
+
+        <div class="row">
+            <div class="col-md-6" id="btn-left">
+                <!-- go to date and textiles.html -->
+                <form action="textiles" method="post">              
+                    <input type="submit" value="Textiles" id="next_btn">
+                </form>
+            </div>
+
+            <div class="col-md-6" id="btn-right">
+                <!-- go to others.html -->
+                <form action="others" method="post">              
+                    <input type="submit" value="Others" id="next_btn">
+                </form>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="container-border m-0 p-0">
+                <h1>Architecture</h1>
+            </div>
+
+            <div class="row">
+
+                <!-- Culture 1 -->
+                <div class="col-md-6">
+                    
+                    <div class="container-border m-3 p-3">
+                        <h2> Architecture - {{ culture1 }}</h2>
+                        <h3> {{ culture1_data[7] }}</h3>
+                        <div id="imagename">{{ culture1 }}</div>
+                        <div class="container-slider1">
+                            <div class="slider1">
+                                <div class="slider_content1">
+                                    <img src="{{ url_for('static', filename='img/' + culture1_data[1] + '-architecture1' + '.jpg') }}" alt="{{ culture1_data[0] }}" class="img-fluid">
+                                </div>
+                                <div class="slider_content1">
+                                    <img src="{{ url_for('static', filename='img/' + culture1_data[1] + '-architecture2' + '.jpg') }}" alt="{{ culture1_data[0] }}" class="img-fluid">
+                                </div>
+                                <div class="slider_content1">
+                                    <img src="{{ url_for('static', filename='img/' + culture1_data[1] + '-architecture3' + '.jpg') }}" alt="{{ culture1_data[0] }}" class="img-fluid">
+                                </div>
+                            </div> 
+
+                            <div class="controls1">
+                                <div class="control1 prev1"><i class="fa-solid fa-angle-left"></i></div>
+                                <div class="control1 next1"><i class="fa-solid fa-angle-right"></i></div>
+                            </div>
+
+                        </div>   
+                    </div>
+                </div>
+
+                <!-- Culture 2 -->
+                <div class="col-md-6">
+                    
+                    <div class="container-border m-3 p-3">
+                        <h2> Architecture - {{ culture2 }} </h2>  
+                        <h3> {{ culture2_data[7] }}</h3> 
+                        <div id="imagename">{{ culture2 }}</div>
+                        <div class="container-slider2">
+                            <div class="slider2">
+                                <div class="slider_content2">
+                                    <img src="{{ url_for('static', filename='img/' + culture2_data[1] + '-architecture1' + '.jpg') }}" alt="{{ culture2_data[0] }}" class="img-fluid">
+                                </div>
+                                <div class="slider_content2">
+                                    <img src="{{ url_for('static', filename='img/' + culture2_data[1] + '-architecture2' + '.jpg') }}" alt="{{ culture2_data[0] }}" class="img-fluid">
+                                </div>
+                                <div class="slider_content2">
+                                    <img src="{{ url_for('static', filename='img/' + culture2_data[1] + '-architecture3' + '.jpg') }}" alt="{{ culture2_data[0] }}" class="img-fluid">
+                                </div>
+                            </div> 
+
+                            <div class="controls2">
+                                <div class="control2 prev2"><i class="fa-solid fa-angle-left"></i></div>
+                                <div class="control2 next2"><i class="fa-solid fa-angle-right"></i></div>
+                            </div>
+
+                        </div>   
+                    </div>
+                </div> 
+            </div>
+
+            <div class="row">
+                <div class="col-md-6" id="btn-left">
+                    <!-- go to date and textiles.html -->
+                    <form action="textiles" method="post">              
+                        <input type="submit" value="Textiles" id="next_btn">
+                    </form>
+                </div>
+    
+                <div class="col-md-6" id="btn-right">
+                    <!-- go to others.html -->
+                    <form action="others" method="post">              
+                        <input type="submit" value="Others" id="next_btn">
+                    </form>
+                </div>
+            </div>
+            <br> 
+        </div>
+
+    </body>
+
+    {% endblock %}

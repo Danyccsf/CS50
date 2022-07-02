@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+
+    <head>
+        Select Culture
+    </head>
+
+    {% block body %}
+        <body>
+
+            <!-- if there is a username -->
+            {% if username %}
+                <div class="container">
+                    <h1>Select Cultures</h1>
+                    
+                    <div class="row">
+                        <div class="col-md-7">
+                            <!-- ADD ITEMS FORM -->
+
+                            <!-- show alert message-->
+                            <div id="error">
+                                {% if error %}
+                                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                        {{ error }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% else %}
+                                    <p></p>
+                                {% endif %}
+                            </div>
+
+                            <div id="Welcome">
+                                On the right there are the names of two Pre-Inca cultures 
+                                ready to be compared. To select other cultures, 
+                                please remove one or both cultures 
+                                by checking and using the Remove button. 
+                                Then use the selector below and the Add Culture button.
+                                Enjoy your visit!
+                            </div>
+
+                            <!-- form with the name of the route this form leads to-->
+                            <form action="/add_cultures" method="POST">
+                                <select name="select_cultures" title="Select Culture">
+
+                                    <!-- all_items must match the variable name we give to app.py-->
+                                    {% for culture in all_cultures %}
+                                        <option value="{{ culture }}" id="option">{{ culture }}</option>
+                                    {% endfor %}
+
+                                    <input type="submit" value="Add Culture" id="add_btn">
+                                    
+                                </select>
+                            </form>
+
+                        </div>
+
+                        <div class="col-md-5">     
+                            
+                            <br>
+                            <!-- REMOVE ITEMS FORM-->
+                            <div id="remove_cultures">
+
+                                <form action="/remove_cultures" method="post">
+                                    
+                                    <div id="form_remove">
+                                        {% for culture in play_cultures %}
+                                            
+                                            <!-- Checkbox for each item -->
+                                            <input type="checkbox" name="check" id="{{ culture }}" value="{{ culture }}" 
+                                                                                onchange="check_me('{{ culture }}')"> 
+                                            
+                                            <!-- Label for each item -->
+                                            <label for="{{ cultures }}" name="{{ culture }}">{{ culture }}</label>
+                                            <br>
+
+                                        {% endfor %}
+                                    </div>
+                                    
+                                    <input type="submit" value="Check Cultures to Remove it" id="remove_btn">
+
+                                </form>
+                            </div>
+                            
+                            <div id="compare_cultures">
+
+                                <!-- show alert message-->
+                                <div id="error2">
+                                    {% if error2 %}
+                                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                            {{ error2 }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" id="compare_button"></button>
+                                        </div>
+                                    {% else %}
+                                        <p></p>
+                                    {% endif %}
+                                </div>
+                                
+                                <form action="compare_cultures" method="post">
+                                    <input type="submit" value="Continue with these cultures" id="compare_btn">
+                                </form>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            {% else %}
+
+                <div class="container-border m-3 p-3">
+                    <h1>Ancient Peru</h1>
+                    <br>
+                    <div id="Welcomex">
+                        Welcome to this website about pre-Inca cultures.
+                        These were developed mainly in the cost and highlands of South America 
+                        thousand years before the coming of Inca’s empire. 
+                        The influence on the Inca´s culture was noticeable 
+                        and it is fascinating to know about them and their mysteries. 
+                        On this site you can choose two cultures from a list
+                        to compare and know more about their interesting cultural manifestations.
+                    </div> 
+                </div>
+
+                <div class="container" id="login_link">
+                    <h6>Please, <a id="functions" href="/login">Login</a> to begin your exploration</h6>
+                </div>
+                    <br>
+                <div class="container" id="register_link">
+                    <h6>Not a member? <a id="functions" href="/register">Register</a> here!</h6>
+                </div>
+                
+            {% endif %}
+        </body>
+
+    {% endblock %}

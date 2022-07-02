@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+    <head>
+        Login
+    </head>
+
+    {% block body %}
+        <body>
+            <br>
+            <div class="container" id="cont_login">
+                <h1>Login</h1>
+
+                <!-- show alert message-->
+                <div id="error">
+                    {% if error %}
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            {{ error }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% else %}
+                        <p></p>
+                    {% endif %}
+                </div>
+                
+                <!--Form for log in -->
+                <form action="/login" method="post">
+                    
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Enter username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter password">
+                    </div>
+                    
+                    <!-- Submit button -->
+                    <input type="submit" value="Login" id="login_btn">
+
+                </form>
+
+            </div>
+        </body>
+
+    {% endblock %}

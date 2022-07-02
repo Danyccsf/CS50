@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+    <head>
+        Date and Location
+    </head>
+
+    {% block body %}
+    <body>
+        <!-- Links -->
+        <div class="row">
+            <div class="col-md-6" id="btn-left">
+                <!-- go to index.html -->
+                <form action="/" method="post">              
+                    <input type="submit" value="Home" id="next_btn">
+                </form>
+            </div>
+
+            <div class="col-md-6" id="btn-right">
+                <!-- go to ceramics.html -->
+                <form action="ceramics" method="post">              
+                    <input type="submit" value="Ceramics" id="next_btn">
+                </form>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="container-border m-0 p-0">
+                <h1>Date and Location</h1>
+            </div>
+
+            <div class="row">
+                <!-- Culture 1 -->
+                <div class="col-md-6">
+                    
+                    <div class="container-border m-3 p-3">
+                        <h1> {{ culture1 }}</h1>
+                        <h2> Date: {{ culture1_data[2] }}</h2>
+                        <img src="{{ url_for('static', filename='img/' + culture1_data[1] + '-date' + '.jpg') }}" alt="{{ culture1_data[0] }}" class="img-fluid">
+                        
+                        <h2> Location - {{ culture1 }}</h2>
+                        <h3> {{ culture1_data[3] }} </h3>
+                        <img src="{{ url_for('static', filename='img/' + culture1_data[1] + '-location' + '.png') }}" alt="{{ culture1_data[0] }}" class="img-fluid">
+                    </div>
+                    
+                </div>
+
+                <!-- Culture 2 -->
+                <div class="col-md-6">
+                    <div class="container-border m-3 p-3">
+                        <h1> {{ culture2 }} </h1>  
+                        <h2> Date: {{ culture2_data[2] }}</h2> 
+                        <img src="{{ url_for('static', filename='img/' + culture2_data[1] + '-date' + '.jpg') }}" alt="{{ culture2_data[0] }}" class="img-fluid">
+                        <h2> Location - {{ culture2 }} </h2>
+                        <h3> {{ culture2_data[3] }}</h3>
+                        <img src="{{ url_for('static', filename='img/' + culture2_data[1] + '-location' + '.png') }}" alt="{{ culture2_data[0] }}" class="img-fluid">
+                    </div>
+
+                </div> 
+            </div>
+
+            <div class="row">
+                <div class="col-md-6" id="btn-left">
+                    <!-- go to index.html -->
+                    <form action="/" method="post">              
+                        <input type="submit" value="Home" id="next_btn">
+                    </form>
+                </div>
+
+                <div class="col-md-6" id="btn-right">
+                    <!-- go to ceramics.html -->
+                    <form action="ceramics" method="post">              
+                        <input type="submit" value="Ceramics" id="next_btn">
+                    </form>
+                </div>
+            </div>
+            <br>
+        </div>
+
+    </body>
+
+    {% endblock %}
